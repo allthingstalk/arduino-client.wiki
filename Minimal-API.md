@@ -1,5 +1,6 @@
 # Class ATTDevice
 Represents the cloud platform. Create an instance of this class in your script to get access to the IOT platform.
+This class is able to send values to the IOT platform.  Values coming in from the IOT platform to your device can be processed through the call back function that you specify while creating the pub-sub client.
 ## constructors
 `ATTDevice(String deviceId, String clientId);`
 
