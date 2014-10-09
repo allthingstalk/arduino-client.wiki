@@ -1,7 +1,7 @@
 # Class ATTDevice
 Represents the cloud platform. Create an instance of this class in your script to get access to the IOT platform.
 
-This class is able to create devices, assets and send values to the IOT platform.  Values coming in from the IOT platform to your device can be processed through the call back function that you specify while creating the pub-sub client.
+This class is able to create devices, assets and send values to the IOT platform.  Values coming in from the IOT platform to your device can be processed through the callback function that you specify while creating the pub-sub client.
 
 This class should be used in sketches that work with an xbee in order to provide internet connection to other xbee enabled devices.
 ## constructors
