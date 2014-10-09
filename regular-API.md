@@ -24,7 +24,7 @@ returns 'true' if the operation was successful, otherwise false.
 
 `void AddAsset(String id, String name, String description, bool isActuator, String type);`
 
-create or update the specified asset. Call this function for each asset that you want to user, after calling 'Connect'.
+create or update the specified asset. Call this function after calling 'Connect' for each asset that you want to use.
 
 _parameters:_
 
