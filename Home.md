@@ -43,18 +43,14 @@ void setup()
 {
   //set up your pins
   Serial.begin(9600);                // init serial link for debugging
-  
-  if (Ethernet.begin(mac) == 0)      // Initialize the Ethernet connection: for pub-sub client
-    Serial.println(F("DHCP failed,end"));
-  delay(1000);			    // give the Ethernet shield a second to initialize:
-  
-  Device.Subscribe(pubSub);	   // setup receiving message from the iot platform (activate mqtt)
-  Serial.println("init done");
+  Device.Subscribe(mac, pubSub);     // setup receiving message from the iot platform (activate mqtt)
 }
 ```
 The first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters (both are char*) can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
 
 [insert picture of website]
+
+In the setup part of your sketch, after specifying the pinmode for your pins and initializing the serial link, the connection with the IOT platform is prepared: the ethernet library and the pub-sub client are started by calling 'Device.Subscribe'.  The 'mac' parameter specifies the mac address of the arduino and the 'pubsub' parameter is the previously declared mqtt object. After calling this function, you are ready to send and receive values. You can't create any devices or assets with the minimal version of the library. These have to be created manually on the website.
 
 ### for regular
 
