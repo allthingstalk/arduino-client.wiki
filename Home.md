@@ -35,11 +35,35 @@ Finally, the mqtt callback is declared and the object is instantiated. The objec
 The callback is also used by the mqtt object. It's a function definition that has to be implemented further down in the code. This function is called every time that a value comes in from the cloud. See [receiving data](#receive-data) for more info.
 
 ### for minimal
+
 ```C
 ATTDevice Device(deviceId, clientId); 
 
 void setup()
 {
+  //set up your pins
+  Serial.begin(9600);                // init serial link for debugging
+  
+  if (Ethernet.begin(mac) == 0)      // Initialize the Ethernet connection: for pub-sub client
+    Serial.println(F("DHCP failed,end"));
+  delay(1000);			    // give the Ethernet shield a second to initialize:
+  
+  Device.Subscribe(pubSub);	   // setup receiving message from the iot platform (activate mqtt)
+  Serial.println("init done");
+}
+```
+The first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters (both are char*) can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
+
+[insert picture of website]
+
+### for regular
+
+```C
+ATTDevice Device(deviceId, clientId, clientKey);
+
+void setup()
+{
+  //set up your pins
   Serial.begin(9600);                   // init serial link for debugging
   
   if(Device.Connect(mac, httpServer))	// connect the device with the IOT platform.
@@ -51,15 +75,11 @@ void setup()
     while(true);                                                               
 }
 ```
-This line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
+The first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters (both are char*) can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
 
 [insert picture of website]
 
-### for regular
-```
-ATTDevice Device(deviceId, clientId, clientKey);
-```
-The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
+In the 'setup' part of your sketch, you initialize the connection with the IOT platform by calling 'Connect'. This expects the mac address of your ethernet card (byte[]) and the name of the HTTP server that it should use.
 
 [insert picture of website]
 ### for gateway
