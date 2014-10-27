@@ -24,12 +24,15 @@ PubSubClient pubSub(mqttServer, 1883, callback, ethClient);
 ```
 These statements should be put somewhere at the top of the script outside of any functions (they are includes & global decelerations).
 
-The first 2 statements are includes for libraries that the script relies on. The Ethernet library provides basic tcp/ip communication.  The PubSubClient library is used to provide 2 way pub-sub communication (mqtt). These includes need to be in your main script, otherwise they are not correctly included in your sketch. Also, the pub-sub client has to be partly initiated in the main sketch (it can't be initiated from within the cloud library) - see further.
+The first 2 statements are includes for libraries that the script relies on. The Ethernet library provides basic tcp/ip communication.  The PubSubClient library is used to provide 2 way pub-sub communication (mqtt). These includes need to be in your main script, otherwise the libraries are not correctly included in your sketch. Also, the pub-sub client has to be partly initiated in the main sketch (it can't be initiated from within the cloud library) - see further.
 
 The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
-Next, the global ethernet object for the pub-sub client is declared. 
 
-Finally, the mqtt callback is declared and the object is instantiated. This uses the previously created ethernet object for it's communication. The 'mqttServer' parameter specifies the location of the server. this can be a dns name (string) or an ip address (byte array). After the 'mqttServer' parameter, the port is specified. Possible values are: 
+[insert picture of website]
+
+Next, the global ethernet object for the pub-sub client is declared. This is used by the mqtt library.
+
+Finally, the mqtt callback is declared and the object is instantiated. This uses the previously created ethernet object for it's communication. The 'mqttServer' parameter specifies the location of the server. this can be a dns name (char*) or an ip address (byte[]). After the 'mqttServer' parameter, the port is specified. Possible values are: 
 
 - 1883: the default port number for mqtt.
 - 8883: the ssl enabled port number. ssl is not always supported on the arduino.
