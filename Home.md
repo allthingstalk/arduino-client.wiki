@@ -5,8 +5,9 @@ These pages describe the api structure.
 
 1. [Minimal] (Minimal API)
 2. [regular] (Regular API)
+<!---
 3. [gateway] (Gateway API)
-
+-->
 # Usage
 Some short descriptions on the main functionality of the libraries together with some sample code.  Each topic also lists the API versions that are able to perform the described functionality.
 
@@ -105,20 +106,21 @@ So the first statement declares the global entry point into the library again. I
 
 In the 'setup' part of the sketch, you don't usually have to set up any pins cause the arduino now functions as a gateway, pins are used on the other devices.
 
-You still have to call 'Connect' to initialize the Ethernet library and open a connection to the HTTP server.
-
-[insert picture of website]
+You still have to call 'Connect' to initialize the Ethernet library and open a connection to the HTTP server. Once this has been done successfully, you still need to start the mqtt client. This is done by calling the function 'Gateway.Subscribe'.
 
 ## Creating devices
 Available with the API versions:
 
 1. [gateway] (Gateway API)
+
 In the gateway version of the api, it is possible to dynamically create devices from within your script. This effectively turns your arduino into a gateway for other devices. At the moment, only 'xbee' devices are supported. So with the 'gateway' version of the library, you are able to connect multiple xbees to the ATT platform. 
+
 To create a device from within your script, you should use a statement like:
 
 ```C
 Gateway.AddDevice(devId, "The name of the device", "The description of the device"); 
 ```   
+The function has 3 parameters: the device id, which should be a unique value for all possible xbee devices that connect to the IOT platform. This means that you best use the mac address of the xbee. This value guarantees that the id is unique for all devices. Internally, the library 
 
 
 ## Creating assets
