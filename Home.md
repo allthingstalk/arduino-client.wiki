@@ -37,6 +37,19 @@ The callback is also used by the mqtt object. It's a function definition that ha
 ### for minimal
 ```
 ATTDevice Device(deviceId, clientId); 
+
+void setup()
+{
+  Serial.begin(9600);                   // init serial link for debugging
+  
+  if(Device.Connect(mac, httpServer))	// connect the device with the IOT platform.
+  {
+    //create assets here
+    Device.Subscribe(pubSub);	       // receive message from the iot platform (activate mqtt)
+  }
+  else 
+    while(true);                                                               
+}
 ```
 This line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
 
