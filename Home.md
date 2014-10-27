@@ -11,7 +11,7 @@ These pages describe the api structure.
 Some short descriptions on the main functionality of the libraries together with some sample code.  Each how-to also lists the API versions that are able to perform the described functionality.
 
 ## Setting up the connection
-Setting up the connection with the cloudapp is a little different for each API version, but there is always a common part that is valid for all.
+No matter which version of the API you are using, setting up the connection with the cloudapp alway has to be done. It is a little different for each API version, but there is always a common part that is valid for all.
 ### Common 
 ```C
 #include <Ethernet.h>					//for the pub/sub client
