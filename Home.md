@@ -38,7 +38,7 @@ The callback is also used by the mqtt object. It's a function definition that ha
 ```
 ATTDevice Device(deviceId, clientId); 
 ```
-The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
+This line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
 
 [insert picture of website]
 
