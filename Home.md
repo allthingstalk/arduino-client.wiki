@@ -71,13 +71,14 @@ void setup()
     while(true);                                                               
 }
 ```
-As in the previous example, the first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters (both are char*) can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account. An additional parameter for this version is the id of the device (char*) that represents your arduino in the IOT platform.  For this library, the device has to be created manually in the IOT website. After you've done that, you can copy and paste the id in your script.
+As in the previous example, the first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The deviceId, clientId & clientKey parameters (all are char*) can be found on the [IOT website](beta.smartliving.io). ClientId & clientKey are assigned to you when you create your account. The deviceId represents your arduino in the IOT platform and is created when you manually create the device in the IOT website.
 
-[insert picture of website]
+[insert picture of device-create-website]
 
-In the 'setup' part of your sketch, you initialize the connection with the IOT platform by calling 'Connect'. This expects the mac address of your ethernet card (byte[]) and the name of the HTTP server that it should use.
+In the 'setup' part of your sketch, you initialize the connection with the IOT platform by calling 'Connect'. This expects the mac address of your ethernet card (byte[]) and the name of the HTTP server that it should use. If calling 'Connect' was successful, you can go ahead and [create your assets dynamically](#creating-assets).  When this is done, the call to 'Device.Subscribe' will start the mqtt communication.  It expects the pubsub object that you previously created.
 
-[insert picture of website]
+Note that the setup will not succeed if the call to 'Device.Connect' failed. We don't want the script to do anything if we don't have a connection with the IOT platform. You could change this behavior if you like. Just make certain that you don't try to send any data to the IOT platform if there was no successful connection.
+
 ### for gateway
 
 ```
