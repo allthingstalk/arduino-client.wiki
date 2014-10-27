@@ -99,7 +99,13 @@ void setup()
 }
 
 ```
-The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
+Setting up the gateway version of the library is pretty similar to setting up the minimal version. That's because with this version, devices & assets are created dynamically in the regular 'loop' function. 
+
+So the first statement declares the global entry point into the library again. It needs the clientId and clientKey.  See the [minimal version](#for-minimal) for more info.
+
+In the 'setup' part of the sketch, you don't usually have to set up any pins cause the arduino now functions as a gateway, pins are used on the other devices.
+
+You still have to call 'Connect' to initialize the Ethernet library and open a connection to the HTTP server.
 
 [insert picture of website]
 
