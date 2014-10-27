@@ -36,7 +36,7 @@ Finally, the mqtt callback is declared and the object is instantiated. The objec
 
 - 1883: the default port number for mqtt.
 - 8883: the ssl enabled port number. ssl is not always supported on the arduino.
-The callback is also used by the mqtt object. It's the definition of a function that has to be created further down in the code. This function is called every time that a value comes in from the cloud. See [receiving data](###receive data) for more info.
+The callback is also used by the mqtt object. It's the definition of a function that has to be created further down in the code. This function is called every time that a value comes in from the cloud. See [receiving data](#receive_data) for more info.
 ### for minimal
 
 ## Creating devices
