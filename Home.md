@@ -6,7 +6,7 @@ These pages describe the api structure.
 1. [Minimal] (Minimal API)
 2. [regular] (Regular API)
 <!---
-3. [gateway] (Gateway API)
+[//]: 3. [gateway] (Gateway API)
 -->
 # Usage
 Some short descriptions on the main functionality of the libraries together with some sample code.  Each topic also lists the API versions that are able to perform the described functionality.
