@@ -11,13 +11,14 @@ _parameters:_
 2. clientId: the account id. This identifies you as the owner of the device.
 
 ##functions
-`void Subscribe(PubSubClient& mqttclient);`
+`void Subscribe(byte[] mac, PubSubClient& mqttclient);`
 
-Sets up everything for the pub-sub client: create the connection, provide the credentials and register for any possible incoming data.
+Sets up everything for the pub-sub client: initialize the ethernet library, create the connection, provide the credentials and register for any possible incoming data.
 
 _parameters:_
 
-1. mqttclient: the pub-sub object that you already created in your sketch (but not yet initiated) and which should be used for all mqtt communication with the IOT platform.
+1. mac: the mac address of the ethernet shield/arduino. This is used to initialize the Ethernet library.
+2. mqttclient: the pub-sub object that you already created in your sketch (but not yet initiated) and which should be used for all mqtt communication with the IOT platform.
 
 `void Send(String value, String assetId);`
 
