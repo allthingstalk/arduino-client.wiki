@@ -82,6 +82,7 @@ In the 'setup' part of your sketch, you initialize the connection with the IOT p
 
 Note that the setup will not succeed if the call to 'Device.Connect' failed. We don't want the script to do anything if we don't have a connection with the IOT platform. You could change this behavior if you like. Just make certain that you don't try to send any data to the IOT platform if there was no successful connection.
 
+<--
 ### for gateway
 
 ```C
@@ -124,6 +125,7 @@ Gateway.AddDevice(devId, "The name of the device", "The description of the devic
 ```   
 The function has 3 parameters: the device id, which should be a unique value for all possible xbee devices that connect to the IOT platform. This means that you best use the mac address of the xbee. This value guarantees that the id is unique for all devices. Internally, the library 
 
+-->
 
 ## Creating assets
 Available with the API versions:
