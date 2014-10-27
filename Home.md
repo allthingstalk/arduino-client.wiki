@@ -11,13 +11,12 @@ These pages describe the api structure.
 Some short descriptions on the main functionality of the libraries together with some sample code.  Each how-to also lists the API versions that are able to perform the described functionality.
 
 ## Setting up the connection
-No matter which version of the API you are using, setting up the connection with the cloudapp alway has to be done. It is a little different for each API version, but there is always a common part that is valid for all.
+No matter which version of the API you are using, setting up the connection with the IOT platform always has to be done. It is a little different for each API version, but there is always a common part that is valid for all.
 ### Common 
 ```C
 #include <Ethernet.h>					//for the pub/sub client
 #include <PubSubClient.h>				//sends data to the IOT platform
 
-ATTGateway Gateway(clientId, clientKey); 
 EthernetClient ethClient;
 void callback(char* topic, byte* payload, unsigned int length);
 PubSubClient pubSub(mqttServer, 1883, callback, ethClient);
@@ -26,18 +25,38 @@ These statements should be put somewhere at the top of the script outside of any
 
 The first 2 statements are includes for libraries that the script relies on. The Ethernet library provides basic tcp/ip communication.  The PubSubClient library is used to provide 2 way pub-sub communication (mqtt). These includes need to be in your main script, otherwise the libraries are not correctly included in your sketch. Also, the pub-sub client has to be partly initiated in the main sketch (it can't be initiated from within the cloud library) - see further.
 
-The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
-
-[insert picture of website]
-
 Next, the global ethernet object for the pub-sub client is declared. This is used by the mqtt library.
 
 Finally, the mqtt callback is declared and the object is instantiated. The object uses the previously created ethernet object for it's communication. The 'mqttServer' parameter specifies the location of the server. this can be a dns name (char*) or an ip address (byte[]). After the 'mqttServer' parameter, the port is specified. Possible values are: 
 
 - 1883: the default port number for mqtt.
 - 8883: the ssl enabled port number. ssl is not always supported on the arduino.
-The callback is also used by the mqtt object. It's the definition of a function that has to be created further down in the code. This function is called every time that a value comes in from the cloud. See [receiving data](#receive_data) for more info.
+
+The callback is also used by the mqtt object. It's a function definition that has to be implemented further down in the code. This function is called every time that a value comes in from the cloud. See [receiving data](#receive-data) for more info.
+
 ### for minimal
+```
+ATTDevice Device(deviceId, clientId); 
+```
+The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
+
+[insert picture of website]
+
+### for regular
+```
+ATTDevice Device(deviceId, clientId, clientKey);
+```
+The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
+
+[insert picture of website]
+### for gateway
+
+```
+ATTGateway Gateway(clientId, clientKey); 
+```
+The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
+
+[insert picture of website]
 
 ## Creating devices
 Available with the API versions:
