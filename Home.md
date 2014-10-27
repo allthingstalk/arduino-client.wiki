@@ -129,8 +129,9 @@ The function has 3 parameters: the device id, which should be a unique value for
 
 ## Creating assets
 Available with the API versions:
-
+<!--
 1. [gateway] (Gateway API)
+-->
 2. [regular] (Regular API)
 
 ## Using assets
