@@ -134,6 +134,8 @@ Available with the API versions:
 -->
 2. [regular] (Regular API)
 
+With the regular version of the API, it is possible to dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to either use the minimal version of the 
+
 ## Using assets
 ### Send data
 Available with the API versions:
