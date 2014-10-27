@@ -82,8 +82,7 @@ In the 'setup' part of your sketch, you initialize the connection with the IOT p
 
 Note that the setup will not succeed if the call to 'Device.Connect' failed. We don't want the script to do anything if we don't have a connection with the IOT platform. You could change this behavior if you like. Just make certain that you don't try to send any data to the IOT platform if there was no successful connection.
 
-<--
-
+<!--
 ### for gateway
 
 ```C
