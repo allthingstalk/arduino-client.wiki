@@ -7,8 +7,8 @@ These pages describe the api structure.
 2. [regular] (Regular API)
 3. [gateway] (Gateway API)
 
-# how-to's
-Some short descriptions on the main functionality of the libraries together with some sample code.  Each how-to also lists the API versions that are able to perform the described functionality.
+# Usage
+Some short descriptions on the main functionality of the libraries together with some sample code.  Each topic also lists the API versions that are able to perform the described functionality.
 
 ## Setting up the connection
 No matter which version of the API you are using, setting up the connection with the IOT platform always has to be done. It is a little different for each API version, but there is always a common part that is valid for all.
@@ -23,7 +23,7 @@ PubSubClient pubSub(mqttServer, 1883, callback, ethClient);
 ```
 These statements should be put somewhere at the top of the script outside of any functions (they are includes & global decelerations).
 
-The first 2 statements are includes for libraries that the script relies on. The Ethernet library provides basic tcp/ip communication.  The PubSubClient library is used to provide 2 way pub-sub communication (mqtt). These includes need to be in your main script, otherwise the libraries are not correctly included in your sketch. Also, the pub-sub client has to be partly initiated in the main sketch (it can't be initiated from within the cloud library) - see further.
+The first 2 statements are includes for libraries that the script relies on. The Ethernet library provides basic tcp/ip communication.  The PubSubClient library is used to provide 2 way pub-sub communication ([mqtt](http://mqtt.org/)). These includes need to be in your main script, otherwise the libraries are not correctly included in your sketch. Also, the pub-sub client has to be partly initiated in the main sketch (it can't be initiated from within the cloud library) - see further.
 
 Next, the global ethernet object for the pub-sub client is declared. This is used by the mqtt library.
 
