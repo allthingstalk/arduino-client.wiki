@@ -35,7 +35,7 @@ Finally, the mqtt callback is declared and the object is instantiated. The objec
 The callback is also used by the mqtt object. It's a function definition that has to be implemented further down in the code. This function is called every time that a value comes in from the cloud. See [receiving data](#receive-data) for more info.
 
 ### for minimal
-```
+```C
 ATTDevice Device(deviceId, clientId); 
 
 void setup()
