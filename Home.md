@@ -32,10 +32,11 @@ The next line creates the object that provides the connection to the cloud. The 
 
 Next, the global ethernet object for the pub-sub client is declared. This is used by the mqtt library.
 
-Finally, the mqtt callback is declared and the object is instantiated. This uses the previously created ethernet object for it's communication. The 'mqttServer' parameter specifies the location of the server. this can be a dns name (char*) or an ip address (byte[]). After the 'mqttServer' parameter, the port is specified. Possible values are: 
+Finally, the mqtt callback is declared and the object is instantiated. The object uses the previously created ethernet object for it's communication. The 'mqttServer' parameter specifies the location of the server. this can be a dns name (char*) or an ip address (byte[]). After the 'mqttServer' parameter, the port is specified. Possible values are: 
 
 - 1883: the default port number for mqtt.
 - 8883: the ssl enabled port number. ssl is not always supported on the arduino.
+The callback is also used by the mqtt object. It's the definition of a function that has to be created further down in the code. This function is called every time that a value comes in from the cloud. See [receiving data](###receive data) for more info.
 ### for minimal
 
 ## Creating devices
