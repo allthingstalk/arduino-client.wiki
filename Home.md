@@ -81,8 +81,23 @@ Note that the setup will not succeed if the call to 'Device.Connect' failed. We 
 
 ### for gateway
 
-```
+```C
 ATTGateway Gateway(clientId, clientKey); 
+
+void setup()
+{
+  Serial.begin(9600);                      // init serial link for debugging
+  
+  // start the Ethernet connection:
+  if(Gateway.Connect(mac, httpServer))     // connect the device with the IOT platform.
+    Gateway.Subscribe(pubSub);             // set upreceiving message from the iot platform (activate mqtt)
+  else 
+    while(true);                           //failure, can't continue, so put the app in an ethernal loop so it doesn't do anything else anymore.								
+  
+  delay(5000);                             //give a little breething space so ethernet is set up properly
+  //init xbee
+}
+
 ```
 The next line creates the object that provides the connection to the cloud. The clientId & clientKey parameters are available from within the website. They are assigned to you when you create your account.
 
