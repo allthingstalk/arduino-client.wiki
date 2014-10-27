@@ -71,7 +71,7 @@ void setup()
     while(true);                                                               
 }
 ```
-The first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters (both are char*) can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
+As in the previous example, the first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters (both are char*) can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account. An additional parameter for this version is the id of the device (char*) that represents your arduino in the IOT platform.  For this library, the device has to be created manually in the IOT website. After you've done that, you can copy and paste the id in your script.
 
 [insert picture of website]
 
