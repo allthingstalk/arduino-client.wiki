@@ -243,7 +243,7 @@ Ok, this is already a bit more interesting. A lot is happening here, not the lea
 
 To start with, we go back to the 'loop' function.  In order to receive values from the IOT platform to our device, we need to call 'Device.Process()'. This will check the mqtt connection, retrieve any values that are waiting and call the callback function that we specified at the beginning of our script while [setting up the connection](#common). So, if you don't want to receive any values from the IOT platform (not using any actuators), then you don't need to include this function.
 
-Next is the actual callback function. This might look a bit daunting at first, but most of it is really boiler plate code that will never change. So lets break it down into smaller parts:
+Next is the actual callback function. This might look a bit daunting at first, but most of it is really boiler plate code that will never change. In order to explain things though, lets break it down into smaller parts:
 
 #### convert the payload
 
@@ -260,4 +260,5 @@ Next is the actual callback function. This might look a bit daunting at first, b
   }  
 ```
 
-First the payload variable is converted into something that's easier to work with: a string. That's because the payload comes in as a raw byte array, but in reality, it's just a string. So this is some boilerplater 
+First the payload variable is converted into something that's easier to work with: a string. That's because the payload comes in as a raw byte array, but in reality, it's just a string value that has no terminating /0 character. So this is the first boilerplate code that will never change. As a small memory optimization, the whole section is put into its own code block so that the compiler can free the memory used for the temporary message_buff variable.  
+As a final note about this code section: notice the call to 'toLowerCase' near the end. This is to make certain that any boolean values are always converted to lower case. In some situations a boolean value could arrive as 'True' or 'False', but not always. In order to make the comparison for the value easier later on, we convert it to a lower case value. You can remove this line if this is giving you problems for receiving string values where you want to preserve the case formatting. 
