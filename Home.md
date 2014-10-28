@@ -18,6 +18,3 @@ If you prefer, you can use these short how-to's that quickly help you get starte
 
 1. Modify the included template sketch
 2. add new actuators
-
-## add extra actuators
-So, how do I extend this callback function with extra actuators?  Let's do the exercise and add an actuator that sends/receives integer values.
