@@ -223,7 +223,7 @@ void callback(char* topic, byte* payload, unsigned int length)
      //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
 	String topicStr = topic;        //we convert the topic to a string so we can easily work with it (use 'endsWith')
 	
-	if (topicStr.endsWith(actuatorId))      //warning: the topic will always be lowercase. This allows us to work with multiple actuators: the name of the actuator to use is at the end of the topic.
+	if (topicStr.endsWith(actuatorId))     //warning: the topic will always be lowercase. This allows us to work with multiple actuators: the name of the actuator to use is at the end of the topic.
 	{
 	  if (msgString == "false") {
 		digitalWrite(ledPin, LOW);     //change the led	
@@ -235,7 +235,7 @@ void callback(char* topic, byte* payload, unsigned int length)
 	  }
 	}
   }
-  if(idOut != NULL)                //update the value on the IOT platform: provide feedback on the operation.
+  if(idOut != NULL)                           //update the value on the IOT platform: provide feedback on the operation.
     Device.Send(msgString, *idOut);    
 }
 ```
