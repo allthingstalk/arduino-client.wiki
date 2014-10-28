@@ -152,10 +152,8 @@ void setup()
     while(true);						
 }
 ```
-In this example, we first define 2 global strings that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are strings and not char* so that we can easily use the actuatorId's later on when we receive values from the IOT platform. See [Receving data](#receive-data) for more info. The sensorId's are also strings so that we only need 1 function for adding assets to the platform (saves a little memory).
-
-Make certain that you select id's for your assets (sensors and actuators) that are unique within your script. Usually, you start at '1' and increment for each asset. 
-
+In this example, we first define 2 global strings that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are strings and not char* so that we can easily use the actuatorId's later on when we receive values from the IOT platform. See [Receving data](#receive-data) for more info. The sensorId's are also strings so that we only need 1 function for adding assets to the platform (saves a little memory).  
+Make certain that you select id's for your assets (sensors and actuators) that are unique within your script. Usually, you start at '1' and increment for each asset.  
 To make the assets available in the IOT platform, you call 'Device.AddAsset'. This will either create the asset or update it. So every time you call this function, the asset information in the IOT platform will be updated. Parameters are: 
 
 1. the local id of the asset. This value should be unique within your script for each asset. The id of the device will be prepended to this value in order to make the id unique in the platform.
@@ -164,7 +162,7 @@ To make the assets available in the IOT platform, you call 'Device.AddAsset'. Th
 4. True: the asset is an actuator (it can both send and receive values to/from the IOT platform). False: the asset is a sensor (it can only send values to the IOT platform).
 5. the type of the value that the asset produces/accepts. This can be: int, float, bool, string, DateTime (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), TimeSpan (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx)
 
-If you had manually changed the name, description or type information on the website, this will be lost. So it's best to change this information from within your script if you decide to dynamically manage the assets.
+Be careful: if you manually change the name, description or type information on the website, calling this function will overwrite these manual changes. So it's best to change this information from within your script if you decide to dynamically manage the assets.
 
 ## Using assets
 ### Send data
