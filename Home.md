@@ -10,6 +10,8 @@ These pages describe the api structure.
  (3. [gateway] (Gateway API))
 -->
 
+# Tutorial
+You can go through [this tutorial](tutorial) which explains all the steps required to set up a sketch that connects to and uses the included IOT libraries.
 
 ## add extra actuators
 So, how do I extend this callback function with extra actuators?  Let's do the exercise and add an actuator that sends/receives integer values.
