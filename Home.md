@@ -40,7 +40,7 @@ The callback is also used by the mqtt object. It's a function definition that ha
 ### for minimal
 
 ```C
-ATTDevice Device(deviceId, clientId); 
+ATTDevice Device("deviceId", "clientId"); 
 
 void setup()
 {
@@ -58,7 +58,7 @@ In the setup part of your sketch, after specifying the pinmode for your pins and
 ### for regular
 
 ```C
-ATTDevice Device(deviceId, clientId, clientKey);
+ATTDevice Device("deviceId", "clientId", "clientKey");
 
 void setup()
 {
@@ -135,6 +135,28 @@ Available with the API versions:
 2. [regular] (Regular API)
 
 With the regular version of the API, it is possible to dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to either use the minimal version of the library or switch to another arduino board that provides more resources like the arduino yun, mega or tre. Alternatively, you can also use an RPI and switch to the [python library](https://github.com/allthingstalk/gif_python).
+
+```C
+String sensorId = "1";			// uniquely identify this asset. Don't use spaces in the id.
+String actuatorId = "2";
+
+void setup()
+{ 
+  if(Device.Connect(mac, httpServer))
+  {
+    Device.AddAsset(sensorId, F("sensorName"), F("your sensor description"), false, F("int"));   
+    Device.AddAsset(actuatorId, F("actuatorName"), F("your actuator description"), true, F("bool"));
+    Device.Subscribe(pubSub);
+  }
+  else 
+    while(true);						
+}
+```
+In this example, we first define 2 global strings that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are strings and not char* so that we can easily use the actuatorId's later on when we receive values from the IOT platform. See [Receving data](#receive-data) for more info. The sensorId's are also strings so that we only need 1 function for adding assets to the platform (saves a little memory).
+
+Make certain that you select id's for your assets (sensors and actuators) that are unique within your script. Usually, you start at '1' and increment for each asset. 
+
+To make the assets available in the IOT platform, you call 'Device.AddAsset'. This will either create the asset or update it. So every time you call this function, the asset information in the IOT platform will be updated. If you had manually changed the name, description or type information on the website, this will be lost. So it's best to change this information from within your script if you decide to dynamically manage the assets.
 
 ## Using assets
 ### Send data
