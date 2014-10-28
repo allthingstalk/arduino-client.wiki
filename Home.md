@@ -152,9 +152,9 @@ void setup()
     while(true);						
 }
 ```
-In this example, we first define 2 global strings that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are strings and not char* so that we can easily use the actuatorId's later on when we receive values from the IOT platform. See [Receving data](#receive-data) for more info. The sensorId's are also strings so that we only need 1 function for adding assets to the platform (saves a little memory).  
+In this example, we first define 2 global strings that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are strings and not char* so that we can easily use the actuatorId's later on when we receive values from the IOT platform. See [Receving data](#receive-data) for more info. The sensorId's are also strings so that we only need 1 function for adding assets and sending values to the platform (saves a little memory).  
 Make certain that you select id's for your assets (sensors and actuators) that are unique within your script. Usually, you start at '1' and increment for each asset.  
-To make the assets available in the IOT platform, you call 'Device.AddAsset'. This will either create the asset or update it. So every time you call this function, the asset information in the IOT platform will be updated. Parameters are: 
+To make the assets available in the IOT platform, you call 'Device.AddAsset'. This will either create the asset or update it. So every time you call this function, any previous asset information in the IOT platform will be overwritten. Parameters are: 
 
 1. the local id of the asset. This value should be unique within your script for each asset. The id of the device will be prepended to this value in order to make the id unique in the platform.
 2. the name of the asset. This is a char[].
@@ -170,6 +170,20 @@ Available with the API versions:
 
 1. [Minimal] (Minimal API)
 2. [regular] (Regular API)
+
+```C
+void loop()
+{
+  unsigned long curTime = millis();
+  if (curTime > (time + 5000)) 		          // publish light reading every 5 seconds to sensor 1
+  {
+    unsigned int lightRead = analogRead(0);       // read from light sensor (photocell)
+    Device.Send(String(lightRead), sensorId);
+    time = curTime;
+  }
+}
+```
+This is a very basic code example for the main body of a sketch. It will periodically (every 5000 milliseconds) read an analog value from pin 0 and send 
 
 <!--
 3. [gateway] (Gateway API)
