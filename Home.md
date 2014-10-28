@@ -175,15 +175,17 @@ Available with the API versions:
 void loop()
 {
   unsigned long curTime = millis();
-  if (curTime > (time + 5000)) 		          // publish light reading every 5 seconds to sensor 1
+  if (curTime > (time + 5000))                   // publish light reading every 5 seconds to sensor 1
   {
-    unsigned int lightRead = analogRead(0);       // read from light sensor (photocell)
+    unsigned int lightRead = analogRead(0);      // read from light sensor (photocell)
     Device.Send(String(lightRead), sensorId);
     time = curTime;
   }
 }
 ```
-This is a very basic code example for the main body of a sketch. It will periodically (every 5000 milliseconds) read an analog value from pin 0 and send 
+This is a very basic code example for the main body of a sketch. It will periodically (every 5000 milliseconds) read an analog value from pin 0 and send it to the IOT platform.  The main loop waits for 5 seconds before sending a new value so that we don't flood the system with too many values. 
+
+'Device.Send' is the function responsible for sending the value to the IOT platform. It takes 2 parameters: the value that needs to be sent, as a string and the Id of the asset for which we are sending a value.  This can be a sensor or an actuator. Why send the value as a string? Well, there are 2 reasons, first off, the platform always expects a string, no matter what the actual data type is and this way, the library only needs 1 function for sending all possible value types without having to do any extra conversions internally, thus saving a little memory.
 
 <!--
 3. [gateway] (Gateway API)
