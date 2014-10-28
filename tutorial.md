@@ -1,5 +1,5 @@
 # Tutoral
-This page contains a complete tutorial about the main functionality of the libraries together with some sample code.  Each topic also lists the API versions that are able to perform the described functionality.
+This page contains a tutorial that explains all the steps required to hook up your sketch to the IOT platform. It explains all the functionality available in the libraries together with some sample code.  Each topic also lists the API versions that are able to perform the described functionality.
 
 ## Setting up the connection
 No matter which version of the API you are using, setting up the connection with the IOT platform always has to be done. It is a little different for each API version, but there is always a common part that is valid for all.
