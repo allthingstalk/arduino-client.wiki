@@ -260,5 +260,28 @@ Next is the actual callback function. This might look a bit daunting at first, b
   }  
 ```
 
-First the payload variable is converted into something that's easier to work with: a string. That's because the payload comes in as a raw byte array, but in reality, it's just a string value that has no terminating /0 character. So this is the first boilerplate code that will never change. As a small memory optimization, the whole section is put into its own code block so that the compiler can free the memory used for the temporary message_buff variable.  
+First the payload variable is converted into something that's easier to work with: a string. That's because the payload comes in as a raw byte array, but in reality, it's just a string value that has no terminating /0 character. So this is the first boilerplate code that will never change. As a small memory optimization, the whole section is put into its own code block so that the compiler can free the memory used for the temporary message_buff variable when it's no longer used.  
 As a final note about this code section: notice the call to 'toLowerCase' near the end. This is to make certain that any boolean values are always converted to lower case. In some situations a boolean value could arrive as 'True' or 'False', but not always. In order to make the comparison for the value easier later on, we convert it to a lower case value. You can remove this line if this is giving you problems for receiving string values where you want to preserve the case formatting. 
+
+#### processing the value
+
+```C
+  String* idOut = NULL;
+  {
+     //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
+	String topicStr = topic;        //we convert the topic to a string so we can easily work with it (use 'endsWith')
+	
+	if (topicStr.endsWith(actuatorId))     //warning: the topic will always be lowercase. This allows us to work with multiple actuators: the name of the actuator to use is at the end of the topic.
+	{
+	  if (msgString == "false") {
+		digitalWrite(ledPin, LOW);        //change the led	
+		idOut = &actuatorId;		                        
+	  }
+	  else if (msgString == "true") {
+		digitalWrite(ledPin, HIGH);
+		idOut = &actuatorId;
+	  }
+	}
+  }    
+```
+The next code block will do the actual processing of the value and send it to the actuator. This is the part of the code that you will most likely have to change the most.
