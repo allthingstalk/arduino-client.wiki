@@ -241,4 +241,23 @@ void callback(char* topic, byte* payload, unsigned int length)
 ```
 Ok, this is already a bit more interesting. A lot is happening here, not the least of which some optimisations to keep memory usage under control.
 
-To start with, we go back to the 'loop' function.  In order to receive values from the IOT platform to our device, we need to call 'Device.Process()'. This will check the mqtt connection, retrieve any values that are waiting and call the callback function that we specified at the beginning of our script while [setting up the connection](#common).
+To start with, we go back to the 'loop' function.  In order to receive values from the IOT platform to our device, we need to call 'Device.Process()'. This will check the mqtt connection, retrieve any values that are waiting and call the callback function that we specified at the beginning of our script while [setting up the connection](#common). So, if you don't want to receive any values from the IOT platform (not using any actuators), then you don't need to include this function.
+
+Next is the actual callback function. This might look a bit daunting at first, but most of it is really boiler plate code that will never change. So lets break it down into smaller parts:
+
+#### convert the payload
+
+```C
+  String msgString; 
+  {	                                                    
+  //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
+	char message_buff[length + 1];                  //copy over the payload so that we can add a /0 terminator, this can then be wrapped inside a string for easy manipulation.
+	strncp(message_buff, (char*)payload, length);   //copy over the data
+	message_buff[i] = '\0';	                        //make certain that it ends with a null			
+		  
+	msgString = String(message_buff);
+	msgString.toLowerCase();                        //make certain that our comparison later on works ok (it could be that a 'True' or 'False' was sent)
+  }  
+```
+
+First the payload variable is converted into something that's easier to work with: a string. That's because the payload comes in as a raw byte array, but in reality, it's just a string. So this is some boilerplater 
