@@ -162,7 +162,7 @@ To make the assets available in the IOT platform, you call 'Device.AddAsset'. Th
 2. the name of the asset. This is a char[].
 3. a description for the asset.
 4. True: the asset is an actuator (it can both send and receive values to/from the IOT platform). False: the asset is a sensor (it can only send values to the IOT platform).
-5: the type of the value that the asset produces/accepts. This can be: int, float, bool, string, DateTime (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), TimeSpan (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx)
+5. the type of the value that the asset produces/accepts. This can be: int, float, bool, string, DateTime (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), TimeSpan (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx)
 
 If you had manually changed the name, description or type information on the website, this will be lost. So it's best to change this information from within your script if you decide to dynamically manage the assets.
 
