@@ -172,6 +172,7 @@ Available with the API versions:
 2. [regular] (Regular API)
 
 ```C
+unsigned long time;							        //only send every x amount of time.
 void loop()
 {
   unsigned long curTime = millis();
@@ -196,3 +197,45 @@ Available with the API versions:
 
 1. [Minimal] (Minimal API)
 2. [regular] (Regular API)
+
+```C
+void loop()
+{
+  //sensor processing
+  Device.Process();       //handle incoming data
+}
+
+// Callback function: handles messages that were sent from the iot platform to this device.
+void callback(char* topic, byte* payload, unsigned int length) 
+{ 
+  String msgString; 
+  {	                                                    
+  //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
+	char message_buff[length + 1];                  //copy over the payload so that we can add a /0 terminator, this can then be wrapped inside a string for easy manipulation.
+	strncp(message_buff, (char*)payload, length);   //copy over the data
+	message_buff[i] = '\0';	                        //make certain that it ends with a null			
+		  
+	msgString = String(message_buff);
+	msgString.toLowerCase();                        //make certain that our comparison later on works ok (it could be that a 'True' or 'False' was sent)
+  }
+  String* idOut = NULL;
+  {
+     //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
+	String topicStr = topic;        //we convert the topic to a string so we can easily work with it (use 'endsWith')
+	
+	if (topicStr.endsWith(actuatorId))      //warning: the topic will always be lowercase. This allows us to work with multiple actuators: the name of the actuator to use is at the end of the topic.
+	{
+	  if (msgString == "false") {
+		digitalWrite(ledPin, LOW);     //change the led	
+		idOut = &actuatorId;		                        
+	  }
+	  else if (msgString == "true") {
+		digitalWrite(ledPin, HIGH);
+		idOut = &actuatorId;
+	  }
+	}
+  }
+  if(idOut != NULL)                //update the value on the IOT platform: provide feedback on the operation.
+    Device.Send(msgString, *idOut);    
+}
+```
