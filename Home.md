@@ -16,5 +16,5 @@ You can go through [this tutorial](tutorial) which explains all the steps requir
 # how-to's
 If you prefer, you can use these short how-to's that quickly help you get started.
 
-1. Modify the included template sketch
+1. [Modify the included template sketch](Modify-the-template-sketch)
 2. [add new actuators](add-new-actuators)
