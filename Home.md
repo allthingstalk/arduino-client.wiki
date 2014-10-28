@@ -24,7 +24,7 @@ EthernetClient ethClient;
 void callback(char* topic, byte* payload, unsigned int length);
 PubSubClient pubSub(mqttServer, 1883, callback, ethClient);
 ```
-These statements should be put somewhere at the top of the script outside of any functions (they are includes & global decelerations).
+These statements should be put somewhere at the top of the sketch outside of any functions (they are includes & global decelerations).
 
 The first 2 statements are includes for libraries that the script relies on. The Ethernet library provides basic tcp/ip communication.  The PubSubClient library is used to provide 2 way pub-sub communication ([mqtt](http://mqtt.org/)). These includes need to be in your main script, otherwise the libraries are not correctly included in your sketch. Also, the pub-sub client has to be partly initiated in the main sketch (it can't be initiated from within the cloud library) - see further.
 
@@ -53,7 +53,7 @@ The first line creates the object that provides the connection to the cloud. It 
 
 [insert picture of website]
 
-In the setup part of your sketch, after specifying the pinmode for your pins and initializing the serial link, the connection with the IOT platform is prepared: the ethernet library and the pub-sub client are started by calling 'Device.Subscribe'.  The 'mac' parameter specifies the mac address of the arduino and the 'pubsub' parameter is the previously declared mqtt object. After calling this function, you are ready to send and receive values. You can't create any devices or assets with the minimal version of the library. These have to be created manually on the website.
+In the setup part of your sketch, after specifying the pinmode for your pins and optionally initializing the serial link, the connection with the IOT platform is prepared: the Ethernet library and the pub-sub client are started by calling 'Device.Subscribe'.  The 'mac' parameter specifies the mac address of the arduino and the 'pubsub' parameter is the previously declared mqtt object. After calling this function, you are ready to send and receive values. You can't create any devices or assets with the minimal version of the library. These have to be created manually on the website.
 
 ### for regular
 
@@ -134,7 +134,7 @@ Available with the API versions:
 -->
 2. [regular] (Regular API)
 
-With the regular version of the API, it is possible to dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to either use the minimal version of the 
+With the regular version of the API, it is possible to dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to either use the minimal version of the library or switch to another arduino board that provides more resources like the arduino yun, mega or tre. Alternatively, you can also use an RPI and switch to the [python library](https://github.com/allthingstalk/gif_python).
 
 ## Using assets
 ### Send data
