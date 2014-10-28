@@ -239,3 +239,6 @@ void callback(char* topic, byte* payload, unsigned int length)
     Device.Send(msgString, *idOut);    
 }
 ```
+Ok, this is already a bit more interesting. A lot is happening here, not the least of which some optimisations to keep memory usage under control.
+
+To start with, we go back to the 'loop' function.  In order to receive values from the IOT platform to our device, we need to call 'Device.Process()'. This will check the mqtt connection, retrieve any values that are waiting and call the callback function that we specified at the beginning of our script while [setting up the connection](#common).
