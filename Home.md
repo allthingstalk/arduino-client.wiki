@@ -164,7 +164,9 @@ Available with the API versions:
 
 1. [Minimal] (Minimal API)
 2. [regular] (Regular API)
+<!--
 3. [gateway] (Gateway API)
+-->
 
 ### receive data
 Available with the API versions:
