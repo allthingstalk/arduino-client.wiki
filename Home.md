@@ -286,7 +286,7 @@ As a final note about this code section: notice the call to 'toLowerCase' near t
 ```
 The next code block will do the actual processing of the value and send it to the actuator. This is the part of the code that you will most likely have to change the most.   
 So what's happening here? Well the idea is simple: you need to check the topic to find out which actuator is receiving a value.  The topic string will always end with the id of the actuator, so we use 'endsWith()' to check the actuator that is being controlled. Once we have found that, we need to send the actual value. Because the incoming value is a string, we need to convert it to the data type that the actuator expects. In the example above, we are working with a boolean, so there's an extra if statement to see if the incoming value is 'true' or 'false' and call 'digitalWrite' with the appropriate value.  
-The 'idOut' field that is used in this code snippet is for [providing feedback](#feedback) to the cloud. See further for more info.
+The 'idOut' field that is used in this code snippet is for [providing feedback](#feedback) to the cloud. See next for more info.
 
 #### feedback
 ```C
@@ -295,3 +295,6 @@ The 'idOut' field that is used in this code snippet is for [providing feedback](
 ```  
 There is 1 more thing going on in the callback function: we want to let the IOT platform know that the value was correctly processed by calling 'Device.Send' like in the previous code snippet. Instead of calling the 'Send' function after each 'digitalWrite', we store the id of the actuator that we just processed and call this function 1 time at the end of the callback, using the id that we stored and the value that we received.  
 This is actually a small memory optimization.  As you can see, the section where the value was processed is also declared in it's own code block so that the string 'topicStr' can be cleaned up as soon as possible. This saves just a few bytes and allows you to use an extra asset.
+
+## add extra actuators
+So, how do I extend this callback function with extra actuators?  Let's do the exercise and add an actuator that sends/receives integer values.
