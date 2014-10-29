@@ -5,8 +5,21 @@ The first thing to do is get all the code from the github library. You can downl
 For this how-to, we are going to use the template sketch found in the 'iotDemo', so make a copy of this directory and rename it to your new project. Don't forget the give the sketch inside the directory the same name (required for the Arduino build environment). Now lets open the sketch: double click on it, which should open your arduino development environment.
 
 ## Specify your credentials
+The first thing to do is fill in your client id & key.  Find the following lines in the sketch:
+
+```C
+char clientId[] = ""; // Your client id comes here";
+char clientKey[] = "";// Your client key comes here";
+```
+Fill the empty strings with the values that you found on the 'makers' version of the IOT website. These values can be found in your account details. Alternatively, these values are also depicted in the details page of every device.  
+
+[insert picture here]
 
 ## Your device id
+The next thing you need is a device id. The sketch won't automatically create a device in the platform, you'll need to do this manually. You'll need to go to the devices tab and press on the button labeled 'Create'. Provide a name and optional description for the device and again press 'Create'.   This will bring you on the details page of the newly created device.
+```C
+char clientKey[] = "";// Your client key comes here";
+```
 
 ## the MAC address
 
