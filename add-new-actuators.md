@@ -34,6 +34,7 @@ The parameters to the call are this:
 2. the name of the actuator. This can be any free form text.
 3. a description for the actuator. This can again be any free form text.
 4. the boolean value 'true', to indicate that the asset is an actuator.
-5. the data type that the asset expects/produces.  As we are creating an analog actuator, we use the value 'int'. We could also have used a 'double'.
+5. the data type that the actuator expects/produces.  As we are creating an analog actuator, we use the value 'int'. We could also have used a 'double'.
 
 ## extend the callback function
+We also need to extend the callback function so that we can actually control the actuator from within the IOT platform, for instance through a scenario.  This is actually the most work.
