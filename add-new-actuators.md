@@ -37,7 +37,7 @@ The parameters to the call are this:
 5. the data type that the actuator expects/produces.  As we are creating an analog actuator, we use the value 'int'. We could also have used a 'double'.
 
 ## extend the callback function
-We also need to extend the callback function so that we can control the actuator from within the IOT platform, for instance through a scenario.  This is will be the most work.  
+We also need to extend the callback function so that we can control the actuator from within the IOT platform, for instance through a scenario.  This will be the most work.  
 Here's the new bit of code that should be added/replaced in the callback function:
 ```C
 if (topicStr.endsWith(actuatorId)) 
@@ -49,3 +49,7 @@ else if(topicStr.endsWith(ActIntId)){
   idOut = &ActIntId;
 }
 ```
+The part the handles the original actuator has been removed to keep it short. The important bit is at the end: the topic is checked to see if it ends with the newly created actuator id, if so, call 'analogWrite' to the pin of the actuator with the new value that came in. As analogWrite expects an integer value, we must first convert the new value to an int. Finally, the id of the new actuator is stored in 'idOut' so we can give some feedback to the IOT platform: let it know the new value of the actuator. The last step is strictly speaking not necessary, but it provides useful information back to the IOT platform: it allows you to check the current value of the actuator without actually having to be physically near the arduino.
+
+## Done
+And that's it: compile and upload your sketch and your are ready to experiment.  Have fun...
