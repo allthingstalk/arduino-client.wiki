@@ -6,6 +6,7 @@ First thing to do is add an id for your actuator.  The template sketch already h
 ```C
 String ActIntId = "3";
 ```
+By convention, a number is used, but as the value is a string, it's allowed to use any free-form text. It's best though, not to use any spaces, tabs or newlines.  
 Note: if you are using the minimal version of the library, you will first have to manually create the actuator on the platform and then copy-paste the generated id into your sketch. You can create the actuator on the device details page.
 
 ## set up the pin
@@ -28,5 +29,10 @@ Adding the new actuator to the IOT platform is very easy, just add the following
 Device.AddAsset(ActIntId, F("actuator_name"), F("your actuator description"), true, F("int"));
 ```
 The parameters to the call are this:
-1. the id of the actuator as we have declared above.
+1. the id of the actuator as we have declared [above](#define-the-actuator-id).
+2. the name of the actuator. This can be any free form text.
+3. a description for the actuator. This can again be any free form text.
+4. the boolean value 'true', to indicate that the asset is an actuator.
+5. the data type that the asset expects/produces.  As we are creating an analog actuator, we use the value 'int'. We could also have used a 'double'.
+
 ## extend the callback function
