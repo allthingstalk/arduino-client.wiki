@@ -2,6 +2,23 @@
 So, how do you extend your sketch so that it can use extra actuators?  Let's do the exercise and add an actuator that sends/receives integer values.
 
 ## define the actuator id
+First thing to do is add an if for your actuator.  The template sketch already has 2 assets predefined, so our new actuator will have the id '3'. So put this line somewhere at the top of you sketch:
+```C
+String ActIntId = "3";
+```
+
+## set up the pin
+It's an actuator, so we will also have to set up the pin correctly. You can do this like so:
+
+```C
+int ActIntPin = 1;
+
+void setup()
+{
+  pinMode(ActIntPin, OUTPUT);
+  ...
+}
+```
 
 ## add the actuator to the IOT platform
 
