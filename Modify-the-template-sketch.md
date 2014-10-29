@@ -38,8 +38,8 @@ int ledPin = 8;                                             // Pin 8 is the LED 
 Be aware that if you change the actuator to an analog pin or the sensor to a digital pin that you will also have to change the way that values are read and sent from/to the pins. This happens in the following lines of code:
 ```C
 unsigned int lightRead = analogRead(ValueIn);	 // read from light sensor (photocell)
-digitalWrite(ledPin, LOW);                       //change the led	
 ...
+digitalWrite(ledPin, LOW);                       //change the led	
 ```
 Finally, in this sketch, the sensor and actuator are created automatically.  You probably want to change the name and description for both. Just replace the strings in the following 2 lines:
 ```C
