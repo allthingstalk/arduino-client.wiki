@@ -28,6 +28,7 @@ The callback is also used by the mqtt object. It's a function definition that ha
 ### for minimal
 
 ```C
+#include <iot_att_min.h>
 ATTDevice Device("deviceId", "clientId"); 
 
 void setup()
@@ -37,7 +38,7 @@ void setup()
   Device.Subscribe(mac, pubSub);     // setup receiving message from the iot platform (activate mqtt)
 }
 ```
-The first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The clientId & clientKey parameters (both are char*) can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
+The first thing to do is include the IOT library, which is called 'iot_att_min.h'. The next line creates the object that provides the connection to the cloud. Both should be placed somewhere at the top of your sketch, outside of any function (the Device is a global). The clientId & clientKey parameters (both are char*) can be found on the [IOT website](beta.smartliving.io). They are assigned to you when you create your account.
 
 [insert picture of website]
 
@@ -46,6 +47,7 @@ In the setup part of your sketch, after specifying the pinmode for your pins and
 ### for regular
 
 ```C
+#include <iot_att.h>
 ATTDevice Device("deviceId", "clientId", "clientKey");
 
 void setup()
@@ -62,7 +64,7 @@ void setup()
     while(true);                                                               
 }
 ```
-As in the previous example, the first line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The deviceId, clientId & clientKey parameters (all are char*) can be found on the [IOT website](beta.smartliving.io). ClientId & clientKey are assigned to you when you create your account. The deviceId represents your arduino in the IOT platform and is created when you manually create the device in the IOT website.
+As in the previous example, we first need to include the IOT library, this time called 'iot_att.h'. The next line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The deviceId, clientId & clientKey parameters (all are char*) can be found on the [IOT website](beta.smartliving.io). ClientId & clientKey are assigned to you when you create your account. The deviceId represents your arduino in the IOT platform and is created when you manually create the device in the IOT website.
 
 [insert picture of device-create-website]
 
