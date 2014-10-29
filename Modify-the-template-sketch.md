@@ -29,3 +29,15 @@ If you are working with an arduino ethernet, the mac address is usually printed 
 byte mac[] = {  0x90, 0xA2, 0xDA, 0x0D, 0xE1, 0x3E };
 ```
 ## define your sensor and actuator
+The final step of this how-to is prepare your sensor and actuator. The template sketch uses 1 sensor and 1 actuator. More details on how to change this can be found in the [tutorial](tutorial) and the how to for [adding new actuators](add-new-actuators).  
+The template sketch uses an actuator connected to digital pin 8 and a sensor connected to analog pin 0. If you want to change this, replace the correct pin numbers in the following lines:
+```C
+int ValueIn = 0;                                            // Analog 0 is the input pin
+int ledPin = 8;                                             // Pin 8 is the LED output pin 
+```
+Be aware that if you change the actuator to an analog pin or the sensor to a digital pin that you will also have to change the way that values are read and sent from/to the pins. This happens in the following lines of code:
+```C
+unsigned int lightRead = analogRead(ValueIn);			        // read from light sensor (photocell)
+digitalWrite(ledPin, LOW);					        //change the led	
+...
+```
