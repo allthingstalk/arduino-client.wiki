@@ -48,3 +48,6 @@ Device.AddAsset(actuatorId, F("actuator_name"), F("your actuator description"), 
 ```
 If you decided to change the actuator to an analog pin or the sensor to a digital pin, don't forget to update the data type in the 'AddAsset' function calls.   
 If the pin is digital, you should use 'bool'. If it's analog, you can either use 'int' or 'float'. There's also the option of using 'string' in case you used an lcd-display as actuator.
+
+## Done
+And that's it! you are ready to compile and run your sketch. Have fun...
