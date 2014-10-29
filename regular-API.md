@@ -34,7 +34,7 @@ By convention, a number is used, but as the value is a string, it's allowed to u
 2. name: the name that the asset should have. This is a free form string.
 3. description: a possible description of the asset.
 4. isActuator: 'true' if it is possible to send values from the IOT platform to the asset. Use 'false' if it can only measure values and send them to the cloud. Note: actuators can also send values from the device to the IOT platform.
-5. type: The value type that the asset works with. Possible values can be: 'int', 'double', 'bool', 'dateTime', 'timeStamp', 'string'
+5. type: The value type that the asset works with. Possible values can be: 'int', 'double', 'bool', 'dateTime' (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), 'timeStamp' (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx), 'string'
 
 `void Subscribe(PubSubClient& mqttclient);`
 
