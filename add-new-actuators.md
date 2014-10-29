@@ -24,7 +24,7 @@ void setup()
 ## add the actuator to the IOT platform
 In this tutorial, we are using the regular api library, so we also have to dynamically create the new actuator. If you opted for the minimal version of the library, you should skip this step.
 
-Adding the new actuator to the IOT platform is very easy, just add the following line do your setup code (after calling 'Device.Connect'):
+Adding the new actuator to the IOT platform is very easy, just add the following line to your setup code (after calling 'Device.Connect'):
 ```C
 Device.AddAsset(ActIntId, F("actuator_name"), F("your actuator description"), true, F("int"));
 ```
