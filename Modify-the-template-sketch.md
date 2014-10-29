@@ -16,7 +16,7 @@ Fill the empty strings with the values that you found on the 'makers' version of
 [insert picture here]
 
 ## Your device id
-The next thing you need is a device id. The sketch won't automatically create a device in the platform, you'll need to do this manually. You'll need to go to the devices tab and press on the button labeled 'Create'. Provide a name and optional description for the device and again press 'Create'.   This will bring you on the details page of the newly created device.  
+The next thing you need is a device id. The sketch won't automatically create a device in the platform, you'll need to do this manually. To do this, you need to go to the devices tab and press on the button labeled 'Create'. Provide a name and optional description for the device and again press 'Create'.   This will bring you on the details page of the newly created device.  
 ```C
 char deviceId[] = "";// Your client key comes here";
 ```
