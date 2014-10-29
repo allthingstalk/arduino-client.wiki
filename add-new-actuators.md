@@ -49,7 +49,8 @@ else if(topicStr.endsWith(ActIntId)){
   idOut = &ActIntId;
 }
 ```
-The part that handles the original actuator has been removed to keep it short. The important bit is at the end: the topic is checked to see if it ends with the newly created actuator id, if so, call 'analogWrite' to the pin of the actuator with the new value that came in. As analogWrite expects an integer value, we must first convert the new value to an int. Finally, the id of the new actuator is stored in 'idOut' so we can give some feedback to the IOT platform: let it know the new value of the actuator. The last step is strictly speaking not necessary, but it provides useful information back to the IOT platform: it allows you to check the current value of the actuator without actually having to be physically near the arduino.
+The part that handles the original actuator has been removed to keep it short. The important bit is at the end: the topic is checked to see if it ends with the newly created actuator id, if so, call 'analogWrite' and pass it the pin nr of the actuator and the new value that the IOT platform has sent to the device. As analogWrite expects an integer value, we must first convert the new value to an int.   
+Finally, the id of the new actuator is stored in 'idOut' so we can give some feedback to the IOT platform: let it know the new value of the actuator. The last step is strictly speaking not necessary, but it provides useful information back to the IOT platform: it allows you to check the current value of the actuator without actually having to be physically near the arduino.
 
 ## Done
 And that's it: compile and upload your sketch and your are ready to experiment.  Have fun...
