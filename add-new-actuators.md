@@ -6,6 +6,7 @@ First thing to do is add an id for your actuator.  The template sketch already h
 ```C
 String ActIntId = "3";
 ```
+Note: if you are using the minimal version of the library, you will first have to manually create the actuator on the platform.  
 
 ## set up the pin
 It's an actuator, so we will also have to set up the pin correctly. You can do this like so:
@@ -20,5 +21,5 @@ void setup()
 ```
 
 ## add the actuator to the IOT platform
-
+If you are using
 ## extend the callback function
