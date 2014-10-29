@@ -6,7 +6,7 @@ First thing to do is add an id for your actuator.  The template sketch already h
 ```C
 String ActIntId = "3";
 ```
-Note: if you are using the minimal version of the library, you will first have to manually create the actuator on the platform.  
+Note: if you are using the minimal version of the library, you will first have to manually create the actuator on the platform and then copy-paste the generated id into your sketch. You can create the actuator on the device details page.
 
 ## set up the pin
 It's an actuator, so we will also have to set up the pin correctly. You can do this like so:
@@ -21,5 +21,12 @@ void setup()
 ```
 
 ## add the actuator to the IOT platform
-If you are using
+In this tutorial, we are using the regular api library, so we also have to dynamically create the new actuator. If you opted for the minimal version of the library, you should skip this step.
+
+Adding the new actuator to the IOT platform is very easy, just add the following line do your setup code (after calling 'Device.Connect'):
+```C
+Device.AddAsset(ActIntId, F("actuator_name"), F("your actuator description"), true, F("int"));
+```
+The parameters to the call are this:
+1. the id of the actuator as we have declared above.
 ## extend the callback function
