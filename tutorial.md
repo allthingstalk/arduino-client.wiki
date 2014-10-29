@@ -153,7 +153,7 @@ Parameters for AddAsset are:
 4. True: the asset is an actuator (it can both send and receive values to/from the IOT platform). False: the asset is a sensor (it can only send values to the IOT platform).
 5. the type of the value that the asset produces/accepts. This can be: int, float, bool, string, DateTime (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), TimeSpan (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx))
 
-Be careful: if you manually change the name, description or type information on the website, calling this function will overwrite these manual changes. So it's best to change this information from within your script if you decide to dynamically manage the assets.
+Be careful: if you manually change the name, description or type information on the website, calling this function will overwrite these manual changes. So it's best to update this information from within your script if you decide to dynamically manage the assets.
 
 Note: once 'Subscribe' has been called, it's no longer possible to create any more assets.
 
