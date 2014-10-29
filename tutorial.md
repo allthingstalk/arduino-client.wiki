@@ -154,6 +154,8 @@ To make the assets available in the IOT platform, you call 'Device.AddAsset'. Th
 
 Be careful: if you manually change the name, description or type information on the website, calling this function will overwrite these manual changes. So it's best to change this information from within your script if you decide to dynamically manage the assets.
 
+Note: once 'Subscribe' has been called, it's no longer possible to create any more assets.
+
 ## Using assets
 ### Send data
 Available with the API versions:
