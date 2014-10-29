@@ -29,6 +29,7 @@ Adding the new actuator to the IOT platform is very easy, just add the following
 Device.AddAsset(ActIntId, F("actuator_name"), F("your actuator description"), true, F("int"));
 ```
 The parameters to the call are this:
+
 1. the id of the actuator as we have declared [above](#define-the-actuator-id).
 2. the name of the actuator. This can be any free form text.
 3. a description for the actuator. This can again be any free form text.
