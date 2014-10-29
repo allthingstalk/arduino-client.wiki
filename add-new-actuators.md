@@ -11,9 +11,10 @@ String ActIntId = "3";
 It's an actuator, so we will also have to set up the pin correctly. You can do this like so:
 
 ```C
+int ActIntPin = 1;
 void setup()
 {
-  pinMode(1, OUTPUT);
+  pinMode(ActIntPin, OUTPUT);
   ...
 }
 ```
