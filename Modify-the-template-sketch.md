@@ -11,7 +11,7 @@ The first thing to do is fill in your client id & key.  Find the following lines
 char clientId[] = ""; // Your client id comes here";
 char clientKey[] = "";// Your client key comes here";
 ```
-Fill the empty strings with the values that you found on the 'makers' version of the IOT website. These values can be found in your account details. Alternatively, these values are also depicted in the details page of every device.  
+Fill the empty strings with the values that you found on the 'makers' version of the IOT website. These values can be found in your account details. Alternatively, they are also depicted in the details page of every device.  
 
 [insert picture here]
 
