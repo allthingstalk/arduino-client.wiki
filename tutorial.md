@@ -205,7 +205,7 @@ void callback(char* topic, byte* payload, unsigned int length)
   {	                                                    
   //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
 	char message_buff[length + 1];                  //copy over the payload so that we can add a /0 terminator, this can then be wrapped inside a string for easy manipulation.
-	strncp(message_buff, (char*)payload, length);   //copy over the data
+	strncpy(message_buff, (char*)payload, length);   //copy over the data
 	message_buff[i] = '\0';	                        //make certain that it ends with a null			
 		  
 	msgString = String(message_buff);
