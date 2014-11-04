@@ -23,14 +23,14 @@ _parameters:_
 
 returns 'true' if the operation was successful, otherwise false.
 
-`void AddAsset(String id, String name, String description, bool isActuator, String type);`
+`void AddAsset(char id, String name, String description, bool isActuator, String type);`
 
 create or update the specified asset. Call this function after calling 'Connect' for each asset that you want to use.
 
 _parameters:_
 
 1. id: the local id of the asset. For instance '1', or '2'. Each asset should have a unique id within your script.   
-By convention, a number is used, but as the value is a string, it's allowed to use any free-form text. It's best though, not to use any spaces, tabs or newlines.  
+By convention, a number is used, but as the value is a character, you can also use a character. It's best though, not to use a space, tab or newline. Also, because the pub-sub system puts all topics in lowercase, you can only use lower-case letters.
 2. name: the name that the asset should have. This is a free form string.
 3. description: a possible description of the asset.
 4. isActuator: 'true' if it is possible to send values from the IOT platform to the asset. Use 'false' if it can only measure values and send them to the cloud. Note: actuators can also send values from the device to the IOT platform.
@@ -44,7 +44,7 @@ _parameters:_
 
 1. mqttclient: the pub-sub object that you already created in your sketch (but not yet initiated) and which should be used for all mqtt communication with the IOT platform.
 
-`void Send(String value, String assetId);`
+`void Send(String value, char assetId);`
 
 send a data value to the cloud server for the asset with the specified id as provided by the IOT platform.
 
