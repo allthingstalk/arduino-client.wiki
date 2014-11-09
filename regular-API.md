@@ -30,7 +30,7 @@ create or update the specified asset. Call this function after calling 'Connect'
 _parameters:_
 
 1. id: the local id of the asset. For instance '1', or '2'. Each asset should have a unique id within your script.   
-By convention, a number is used, but as the value is a character, you can also use a character. It's best though, not to use a space, tab or newline. Also, because the pub-sub system puts all topics in lowercase, you can only use lower-case letters.
+By convention, a number is used, but as the value is a character, you can also use a letter or sign. Invalid characters are: space, tab, newline, '\', '+' and '#'. Also, because the pub-sub system puts all topics in lowercase, you can only use lower-case letters.
 2. name: the name that the asset should have. This is a free form string.
 3. description: a possible description of the asset.
 4. isActuator: 'true' if it is possible to send values from the IOT platform to the asset. Use 'false' if it can only measure values and send them to the cloud. Note: actuators can also send values from the device to the IOT platform.
