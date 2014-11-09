@@ -127,8 +127,8 @@ Available with the API versions:
 With the regular version of the API, it is possible to dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to either use the minimal version of the library or switch to another arduino board that provides more resources like the arduino yun, mega or tre. Alternatively, you can also use an RPI and switch to the [python library](https://github.com/allthingstalk/gif_python).
 
 ```C
-String sensorId = "1";			// uniquely identify this asset. Don't use spaces in the id.
-String actuatorId = "2";
+char sensorId = '1';			// uniquely identify this asset. Don't use spaces in the id.
+char actuatorId = '2';
 
 void setup()
 { 
@@ -142,7 +142,7 @@ void setup()
     while(true);						
 }
 ```
-In this example, we first define 2 global strings that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are strings and not char* so that we can easily use the actuatorId's later on when we receive values from the IOT platform. See [Receving data](#receive-data) for more info. The sensorId's are also strings so that we only need 1 function for adding assets and sending values to the platform (saves a little memory).  
+In this example, we first define 2 global chars that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are chars and not strings or char* in order to save as much memory as possible. You can use most characters available on your keyboard. Exceptions are: space, tab, newline, '/', '+' and "#' which are reserved.
 Make certain that you select id's for your assets (sensors and actuators) that are unique within your script. Usually, you start at '1' and increment for each asset.  
 To make the assets available in the IOT platform, you call 'Device.AddAsset'. This will either create the asset or update it. So every time you call this function, any previous asset information in the IOT platform will be overwritten.   
 Parameters for AddAsset are: 
@@ -211,12 +211,12 @@ void callback(char* topic, byte* payload, unsigned int length)
 	msgString = String(message_buff);
 	msgString.toLowerCase();                        //make certain that our comparison later on works ok (it could be that a 'True' or 'False' was sent)
   }
-  String* idOut = NULL;
+  char* idOut = NULL;
   {
      //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
-	String topicStr = topic;        //we convert the topic to a string so we can easily work with it (use 'endsWith')
+	int topicLength = strlen(topic);
 	
-	if (topicStr.endsWith(actuatorId))     //warning: the topic will always be lowercase. This allows us to work with multiple actuators: the name of the actuator to use is at the end of the topic.
+	if (topic[topicLength - 9] == actuatorId)     //warning: the topic will always be lowercase. 
 	{
 	  if (msgString == "false") {
 		digitalWrite(ledPin, LOW);        //change the led	
@@ -232,7 +232,7 @@ void callback(char* topic, byte* payload, unsigned int length)
     Device.Send(msgString, *idOut);    
 }
 ```
-Ok, this is already a bit more interesting. A lot is happening here, not the least of which some optimisations to keep memory usage under control.
+Ok, this is already a bit more interesting. A lot is happening here, not the least of which some optimizations to keep memory usage under control.
 
 To start with, we go back to the 'loop' function.  In order to receive values from the IOT platform to our device, we need to call 'Device.Process()'. This will check the mqtt connection, retrieve any values that are waiting and call the callback function that we specified at the beginning of our script while [setting up the connection](#common). So, if you don't want to receive any values from the IOT platform (not using any actuators), then you don't need to include this function.
 
@@ -259,12 +259,12 @@ As a final note about this code section: notice the call to 'toLowerCase' near t
 #### processing the value
 
 ```C
-  String* idOut = NULL;
+  char* idOut = NULL;
   {
      //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
-	String topicStr = topic;        //we convert the topic to a string so we can easily work with it (use 'endsWith')
+	int topicLength = strlen(topic);
 	
-	if (topicStr.endsWith(actuatorId))     //warning: the topic will always be lowercase. This allows us to work with multiple actuators: the name of the actuator to use is at the end of the topic.
+	if (topic[topicLength - 9] == actuatorId)     //warning: the topic will always be lowercase. 
 	{
 	  if (msgString == "false") {
 		digitalWrite(ledPin, LOW);        //change the led	
@@ -278,7 +278,8 @@ As a final note about this code section: notice the call to 'toLowerCase' near t
   } 
 ```
 The next code block will do the actual processing of the value and send it to the actuator. This is the part of the code that you will most likely have to change the most.   
-So what's happening here? Well the idea is simple: you need to check the topic to find out which actuator is receiving a value.  The topic string will always end with the id of the actuator, so we use 'endsWith()' to check the actuator that is being controlled. Once we have found that, we need to send the actual value. Because the incoming value is a string, we need to convert it to the data type that the actuator expects. In the example above, we are working with a boolean, so there's an extra if statement to see if the incoming value is 'true' or 'false' and call 'digitalWrite' with the appropriate value.  
+So what's happening here? Well the idea is simple: you need to check the topic to find out which actuator is receiving a value.  The topic string will always end with the keyword '\command'. Just before that, comes the id of the actuator, so we use 'topic[topicLength - 9]' to check the last character of the actuator id that is being controlled.   
+Once we have found the corresponding actuator, we need to send the value. Because the incoming value is a string, we need to convert it to the data type that the actuator expects. In the example above, we are working with a boolean, so there's an extra if statement to see if the incoming value is 'true' or 'false' and call 'digitalWrite' with the appropriate value.  
 The 'idOut' field that is used in this code snippet is for [providing feedback](#feedback) to the cloud. See next for more info.
 
 #### feedback
@@ -287,4 +288,4 @@ The 'idOut' field that is used in this code snippet is for [providing feedback](
     Device.Send(msgString, *idOut);  
 ```  
 There is 1 more thing going on in the callback function: we want to let the IOT platform know that the value was correctly processed by calling 'Device.Send' like in the previous code snippet. Instead of calling the 'Send' function after each 'digitalWrite', we store the id of the actuator that we just processed and call this function 1 time at the end of the callback, using the id that we stored and the value that we received.  
-This is actually a small memory optimization.  As you can see, the section where the value was processed is also declared in it's own code block so that the string 'topicStr' can be cleaned up as soon as possible. This saves just a few bytes and allows you to use an extra asset.
+This is actually a small memory optimization.  As you can see, the section where the value was processed is also declared in it's own code block so that any local variables can be cleaned up as soon as possible. This saves just a few bytes and allows you to use an extra asset.
