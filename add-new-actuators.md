@@ -4,10 +4,11 @@ So, how do you extend your sketch so that it can use extra actuators?  Let's do 
 ## define the actuator id
 First thing to do is add an id for your actuator.  The template sketch already has 2 assets predefined, so your new actuator will have the id '3'. To do this, put the following line somewhere at the top of your sketch:
 ```C
-String ActIntId = "3";
+char ActIntId = '3';
 ```
-By convention, a number is used, but as the value is a string, it's allowed to use any free-form text. It's best though, not to use any spaces, tabs or newlines.  
-Note: if you are using the minimal version of the library, you will first have to manually create the actuator on the platform and then copy-paste the generated id into your sketch. You can create the actuator on the device details page.
+By convention, a number is used, but as the value is a character, it's allowed to use most values on the keyboard. Don't use space, tab, newline, '\', '+' or '#' though, these are reserved characters.  
+Note: if you are using the minimal version of the library, you will first have to manually create the actuator on the platform and then copy-paste the last character of the generated id into your sketch. You can create the actuator on the device details page.  
+We use a single character to identify the actuator in order to save on memory cause many arduinos have a very limited memory space while strings and string manipulations tend to use up a significant amount of memory.
 
 ## set up the pin
 It's an actuator, so we will also have to set up the pin correctly. You can do this like so:
@@ -40,11 +41,11 @@ The parameters to the call are this:
 We also need to extend the callback function so that we can control the actuator from within the IOT platform, for instance through a scenario.  This will be the most work.  
 Here's the new bit of code that should be added/replaced in the callback function:
 ```C
-if (topicStr.endsWith(actuatorId)) 
+if (topic[topicLength - 9] == actuatorId) 
 {
   ...
 }
-else if(topicStr.endsWith(ActIntId)){
+else if (topic[topicLength - 9] == ActIntId){
   analogWrite(ActIntPin, msgString.toInt());
   idOut = &ActIntId;
 }
