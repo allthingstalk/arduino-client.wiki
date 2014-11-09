@@ -288,4 +288,4 @@ The 'idOut' field that is used in this code snippet is for [providing feedback](
     Device.Send(msgString, *idOut);  
 ```  
 There is 1 more thing going on in the callback function: we want to let the IOT platform know that the value was correctly processed by calling 'Device.Send' like in the previous code snippet. Instead of calling the 'Send' function after each 'digitalWrite', we store the id of the actuator that we just processed and call this function 1 time at the end of the callback, using the id that we stored and the value that we received.  
-This is actually a small memory optimization.  As you can see, the section where the value was processed is also declared in it's own code block so that any local variables can be cleaned up as soon as possible. This saves just a few bytes and allows you to use an extra asset.
+This is actually a small memory optimization.  As you can see, the section where the value was processed is also declared in it's own code block so that any local variables can be cleaned up as soon as possible. This saves just a few bytes.
