@@ -124,7 +124,7 @@ Available with the API versions:
 -->
 2. [regular] (Regular API)
 
-With the regular version of the API, it is possible to dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to either use the minimal version of the library or switch to another arduino board that provides more resources like the arduino yun, mega or tre. Alternatively, you can also use an RPI and switch to the [python library](https://github.com/allthingstalk/gif_python).
+With the regular version of the API, it is possible to dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to either use the minimal version of the library or switch to another arduino board that provides more resources like the arduino yun, mega or tre. Alternatively, you can also use an RPI and switch to the [python library](https://github.com/allthingstalk/raspberrypi-python-client).
 
 ```C
 char sensorId = '1';			// uniquely identify this asset. Don't use spaces in the id.
