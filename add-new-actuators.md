@@ -1,5 +1,6 @@
 # add new actuators
-So, how do you extend your sketch so that it can use extra actuators?  Let's do the exercise and add an actuator that receives (and sends) integer values.
+So, how do you extend your sketch so that it can use extra actuators?  Let's do the exercise and add an actuator that receives (and sends) integer values.  
+For this tutorial, we are starting from the template sketch found in 'examples/normal'.
 
 ## define the actuator id
 First thing to do is add an id for your actuator.  The template sketch already has 2 assets predefined, so your new actuator will have the id '3'. To do this, put the following line somewhere at the top of your sketch:
