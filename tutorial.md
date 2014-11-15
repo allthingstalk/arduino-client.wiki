@@ -264,6 +264,8 @@ As a final note about this code section: notice the call to 'toLowerCase' near t
 
 #### processing the value
 
+##### for normal
+
 ```C
   char* idOut = NULL;
   {
@@ -287,6 +289,25 @@ The next code block will do the actual processing of the value and send it to th
 So what's happening here? Well the idea is simple: you need to check the topic to find out which actuator is receiving a value.  The topic string will always end with the keyword '\command'. Just before that, comes the id of the actuator, so we use 'topic[topicLength - 9]' to check the last character of the actuator id that is being controlled.   
 Once we have found the corresponding actuator, we need to send the value. Because the incoming value is a string, we need to convert it to the data type that the actuator expects. In the example above, we are working with a boolean, so there's an extra if statement to see if the incoming value is 'true' or 'false' and call 'digitalWrite' with the appropriate value.  
 The 'idOut' field that is used in this code snippet is for [providing feedback](#feedback) to the cloud. See next for more info.
+
+##### for minimal
+
+```C
+    if (topic[topicLength - 9] == actuatorId[strlen(actuatorId) - 1])    
+    {
+      if (msgString == "false") {
+        digitalWrite(ledPin, LOW);					        //change the led	
+        idOut = actuatorId;		                        
+      }
+      else if (msgString == "true") {
+        digitalWrite(ledPin, HIGH);
+        idOut = actuatorId;
+      }
+    }
+  }
+```
+Because the minimal version works with full id strings instead of single characters, there is a small difference in the code. The example above illustrates this.  Even though the actuator id is a char*, we still only compare the last character as this is usually unique within a device and it saves a bit of processing power (we don't need to compare a full string).  To make this work, we get the last character of the actuator id and compare that to the last character of actuator in the topic that we received. If you like, you can change this behavior and compare the full strings.  
+We also don't pass along a pointer to the actuator id cause it's already a pointer, so we can simply assign that to idOut which will be used in the next step.
 
 #### feedback
 ```C
