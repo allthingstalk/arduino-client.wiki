@@ -166,16 +166,21 @@ Available with the API versions:
 2. [regular] (Regular API)
 
 ```C
+unsigned int prevVal = 0;                                   //so we only send the value if it was different from prev value.	
 unsigned long time;							        //only send every x amount of time.
 void loop()
 {
   unsigned long curTime = millis();
-  if (curTime > (time + 5000))                   // publish light reading every 5 seconds to sensor 1
+  if (curTime > (time + 1000)) 		// publish light reading every 1 second to sensor 1
   {
-    unsigned int lightRead = analogRead(0);      // read from light sensor (photocell)
-    Device.Send(String(lightRead), sensorId);
+    unsigned int lightRead = analogRead(ValueIn);
+    if(prevVal != lightRead){
+      Device.Send(String(lightRead), sensorId);
+      prevVal = lightRead;
+    }
     time = curTime;
   }
+  Device.Process();  
 }
 ```
 This is a very basic code example for the main body of a sketch. It will periodically (every 5000 milliseconds) read an analog value from pin 0 and send it to the IOT platform.  The main loop waits for 5 seconds before sending a new value so that we don't flood the system with too many values. 
