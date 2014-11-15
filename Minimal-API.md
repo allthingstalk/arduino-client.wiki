@@ -20,14 +20,14 @@ _parameters:_
 1. mac: the mac address of the ethernet shield/arduino. This is used to initialize the Ethernet library.
 2. mqttclient: the pub-sub object that you already created in your sketch (but not yet initiated) and which should be used for all mqtt communication with the IOT platform.
 
-`void Send(String value, char assetId);`
+`void Send(String value, char* assetId);`
 
 send a data value to the cloud server for the asset with the specified id as provided by the IOT platform.
 
 _parameters:_
 
 1. value: the value to send in the form of a string. So a boolean is sent as 'true' or 'false', an integer can be sent as '1' and a fload as '1.1'.
-2. assetId: the id of the asset to send the value to. You can get the last character of the id of the asset from the IOT platform after you have manually created the asset.
+2. assetId: the id of the asset to send the value to. This is the full id of the asset which you can find on the IOT platform after you have manually created it.
 
 `void Process();`
 
