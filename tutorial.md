@@ -142,7 +142,8 @@ void setup()
     while(true);						
 }
 ```
-In this example, we first define 2 global chars that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are chars and not strings or char* in order to save as much memory as possible. You can use most characters available on your keyboard. Exceptions are: space, tab, newline, '/', '+' and "#' which are reserved.
+In this example, we first define 2 global chars that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are chars and not strings or char* in order to save as much memory as possible. You can use most characters available on your keyboard. Exceptions are: space, tab, newline, '/', '+' and "#' which are reserved.  
+The minimal version on the other hand has to use the full id of every asset as it doesn't create the assets itself and therefor has no control over how the id's are constructed.  
 Make certain that you select id's for your assets (sensors and actuators) that are unique within your script. Usually, you start at '1' and increment for each asset.  
 To make the assets available in the IOT platform, you call 'Device.AddAsset'. This will either create the asset or update it. So every time you call this function, any previous asset information in the IOT platform will be overwritten.   
 Parameters for AddAsset are: 
