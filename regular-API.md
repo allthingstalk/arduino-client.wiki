@@ -23,14 +23,13 @@ _parameters:_
 
 returns 'true' if the operation was successful, otherwise false.
 
-`void AddAsset(char id, String name, String description, bool isActuator, String type);`
+`void AddAsset(int pin, String name, String description, bool isActuator, String type);`
 
 create or update the specified asset. Call this function after calling 'Connect' for each asset that you want to use.
 
 _parameters:_
 
-1. id: the local id of the asset. For instance '1', or '2'. Each asset should have a unique id within your script.   
-By convention, a number is used, but as the value is a character, you can also use a letter or sign. Invalid characters are: space, tab, newline, '\', '+' and '#'. Also, because the pub-sub system puts all topics in lowercase, you can only use lower-case letters.
+1. pin: the pin number of the asset. For instance 1, or 2. The pin number may correspond to the actual pin number on the arduino, but that's not manditory. Each asset though, should have a unique value for this parameter within your script. 
 2. name: the name that the asset should have. This is a free form string.
 3. description: a possible description of the asset.
 4. isActuator: 'true' if it is possible to send values from the IOT platform to the asset. Use 'false' if it can only measure values and send them to the cloud. Note: actuators can also send values from the device to the IOT platform.
@@ -44,14 +43,14 @@ _parameters:_
 
 1. mqttclient: the pub-sub object that you already created in your sketch (but not yet initiated) and which should be used for all mqtt communication with the IOT platform.
 
-`void Send(String value, char assetId);`
+`void Send(String value, int pin);`
 
 send a data value to the cloud server for the asset with the specified id as provided by the IOT platform.
 
 _parameters:_
 
 1. value: the value to send in the form of a string. So a boolean is sent as 'true' or 'false', an integer can be sent as '1' and a fload as '1.1'.
-2. assetId: the id of the asset to send the value to. This is the local id that you used while creating/updating the asset through the function 'AddAsset' Ex: '1'.
+2. pin: the pin number of the asset to send the value to. This is the local id that you used while creating/updating the asset through the function 'AddAsset' Ex: '1'.
 
 `void Process();`
 
