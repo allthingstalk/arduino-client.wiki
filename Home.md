@@ -12,10 +12,10 @@ You can go through [this tutorial](tutorial) which explains all the steps requir
 # API
 These pages describe the api structure.
 
-1. [Minimal] (Minimal API)
-2. [regular] (Regular API)
+[regular] (Regular API)
 
 <!--
+1. [Minimal] (Minimal API)
  (3. [gateway] (Gateway API))
 -->
 
