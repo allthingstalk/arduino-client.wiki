@@ -27,7 +27,7 @@ void setup()
 We also have to dynamically create the new actuator. Adding the new actuator to the IOT platform is very easy, just add the following line to your setup code (after calling 'Device.Connect'):
 
 ```C
-Device.AddAsset(ActIntPin, F("actuator_name"), F("your actuator description"), true, F("int"));
+Device.AddAsset(ActIntPin, "actuator_name", "your actuator description", true, "int");
 ```
 The parameters to the call are this:
 
