@@ -51,7 +51,7 @@ In the setup part of your sketch, after specifying the pinmode for your pins and
 ### the IOT part
 
 ```C
-#include <iot_att.h>
+#include <iotallthingstalk_arduino_standard_lib.h>
 ATTDevice Device("deviceId", "clientId", "clientKey");
 
 void setup()
