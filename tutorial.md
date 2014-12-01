@@ -1,9 +1,10 @@
 # Tutoral
-This page contains a tutorial that explains all the steps required to hook up your sketch to the IOT platform. It explains all the functionality available in the libraries together with some sample code.  Each topic also lists the API versions that are able to perform the described functionality.
+This page contains a tutorial that explains all the steps required to hook up your sketch to the IOT platform. It explains all the functionality available in the library together with some sample code.  
 
 ## Setting up the connection
-No matter which version of the API you are using, setting up the connection with the IOT platform always has to be done. It is a little different for each API version, but there is always a common part that is valid for all.
-### Common 
+The first step for setting up the connection is related to the external libraries that are used by the IOT library. They provide raw ethernet communication and pub-sub functionality.
+
+### Communication
 ```C
 #include <Ethernet.h>					//for the pub/sub client
 #include <PubSubClient.h>				//sends data to the IOT platform
@@ -14,7 +15,7 @@ PubSubClient pubSub(mqttServer, 1883, callback, ethClient);
 ```
 These statements should be put somewhere at the top of the sketch outside of any functions (they are includes & global decelerations).
 
-The first 2 statements are includes for libraries that the script relies on. The Ethernet library provides basic tcp/ip communication.  The PubSubClient library is used to provide 2 way pub-sub communication ([mqtt](http://mqtt.org/)). These includes need to be in your main script, otherwise the libraries are not correctly included in your sketch. Also, the pub-sub client has to be partly initiated in the main sketch (it can't be initiated from within the cloud library) - see further.
+The first 2 statements are the includes for the libraries that the script relies on. The Ethernet library provides basic tcp/ip communication.  The PubSubClient library is used to provide 2 way pub-sub communication ([mqtt](http://mqtt.org/)). These includes need to be in your main script, otherwise the libraries are not correctly included in your sketch. Also, the pub-sub client has to be partly initiated in the main sketch (it can't be initiated from within the cloud library) - see further.
 
 Next, the global ethernet object for the pub-sub client is declared. This is used by the mqtt library.
 
@@ -25,6 +26,7 @@ Finally, the mqtt callback is declared and the object is instantiated. The objec
 
 The callback is also used by the mqtt object. It's a function definition that has to be implemented further down in the code. This function is called every time that a value comes in from the cloud. See [receiving data](#receive-data) for more info.
 
+<!--
 ### for minimal
 
 ```C
@@ -44,7 +46,9 @@ The first thing to do is include the IOT library, which is called 'iot_att_min.h
 
 In the setup part of your sketch, after specifying the pinmode for your pins and optionally initializing the serial link, the connection with the IOT platform is prepared: the Ethernet library and the pub-sub client are started by calling 'Device.Subscribe'.  The 'mac' parameter specifies the mac address of the arduino and the 'pubsub' parameter is the previously declared mqtt object. After calling this function, you are ready to send and receive values. You can't create any devices or assets with the minimal version of the library. These have to be created manually on the website.
 
-### for regular
+-->
+
+### the IOT part
 
 ```C
 #include <iot_att.h>
@@ -64,9 +68,7 @@ void setup()
     while(true);                                                               
 }
 ```
-As in the previous example, we first need to include the IOT library, this time called 'iot_att.h'. The next line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The deviceId, clientId & clientKey parameters (all are char*) can be found on the [IOT website](beta.smartliving.io). ClientId & clientKey are assigned to you when you create your account. The deviceId represents your arduino in the IOT platform and is created when you manually create the device in the IOT website.
-
-[insert picture of device-create-website]
+We first need to include the IOT library, this is called 'allthingstalk_arduino_standard_lib.h'. The next line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The deviceId, clientId & clientKey parameters (all are char*) can be found on the [IOT website](beta.smartliving.io). ClientId & clientKey are assigned to you when you create your account. The deviceId represents your arduino in the IOT platform and is created when you manually create the device in the IOT website.
 
 In the 'setup' part of your sketch, you initialize the connection with the IOT platform by calling 'Connect'. This expects the mac address of your ethernet card (byte[]) and the name of the HTTP server that it should use. If calling 'Connect' was successful, you can go ahead and [create your assets dynamically](#creating-assets).  When this is done, the call to 'Device.Subscribe' will start the mqtt communication.  It expects the pubsub object that you previously created.
 
@@ -118,37 +120,36 @@ The function has 3 parameters: the device id, which should be a unique value for
 -->
 
 ## Creating assets
-Available with the API versions:
 <!--
+Available with the API versions:
 1. [gateway] (Gateway API)
--->
 2. [regular] (Regular API)
+-->
 
-With the regular version of the API, it is possible to dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to either use the minimal version of the library or switch to another arduino board that provides more resources like the arduino yun, mega or tre. Alternatively, you can also use an RPI and switch to the [python library](https://github.com/allthingstalk/raspberrypi-python-client).
+The library will dynamically create assets for your device. This procedure does use a fair amount of memory on the arduino, so it limits the number of assets that can be used on 1 device. If this is a problem, it's best to switch to another arduino board that provides more resources like the arduino yun, mega or tre. Alternatively, you can also use an RPI and switch to the [python library](https://github.com/allthingstalk/raspberrypi-python-client).
 
 ```C
-char sensorId = '1';			// uniquely identify this asset. Don't use spaces in the id.
-char actuatorId = '2';
+int sensorPin = 1;			// uniquely identify this asset.
+int actuatorPin = 2;
 
 void setup()
 { 
   if(Device.Connect(mac, httpServer))
   {
-    Device.AddAsset(sensorId, F("sensorName"), F("your sensor description"), false, F("int"));   
-    Device.AddAsset(actuatorId, F("actuatorName"), F("your actuator description"), true, F("bool"));
+    Device.AddAsset(sensorPin, F("sensorName"), F("your sensor description"), false, F("int"));   
+    Device.AddAsset(actuatorPin, F("actuatorName"), F("your actuator description"), true, F("bool"));
     Device.Subscribe(pubSub);
   }
   else 
     while(true);						
 }
 ```
-In this example, we first define 2 global chars that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. These are chars and not strings or char* in order to save as much memory as possible. You can use most characters available on your keyboard. Exceptions are: space, tab, newline, '/', '+' and "#' which are reserved.  
-The minimal version on the other hand has to use the full id of every asset as it doesn't create the assets itself and therefor has no control over how the id's are constructed.  
-Make certain that you select id's for your assets (sensors and actuators) that are unique within your script. Usually, you start at '1' and increment for each asset.  
+In this example, we first define 2 global integers that represent the id's of the sensors and actuators that we will use to send and receive values to and from the IOT platform. You can use the pin numbers that the sensors are connected to with your arduino board, this way, you can easily identify your assets and use the same value to initiate the sensors/actuators on your device.
+Make certain that you select pin numbers for your assets (sensors and actuators) that are unique within your script. 
 To make the assets available in the IOT platform, you call 'Device.AddAsset'. This will either create the asset or update it. So every time you call this function, any previous asset information in the IOT platform will be overwritten.   
 Parameters for AddAsset are: 
 
-1. the local id of the asset. This value should be unique within your script for each asset. The id of the device will be prepended to this value in order to make the id unique in the platform.
+1. the pin number of the asset. This value should be unique within your script for each asset. The id of the device will be prepended to this value in order to make the id unique in the platform.
 2. the name of the asset. This is a char[].
 3. a description for the asset.
 4. True: the asset is an actuator (it can both send and receive values to/from the IOT platform). False: the asset is a sensor (it can only send values to the IOT platform).
@@ -160,10 +161,12 @@ Note: once 'Subscribe' has been called, it's no longer possible to create any mo
 
 ## Using assets
 ### Send data
+<!--
 Available with the API versions:
 
 1. [Minimal] (Minimal API)
 2. [regular] (Regular API)
+-->
 
 ```C
 unsigned int prevVal = 0;                                   //so we only send the value if it was different from prev value.	
@@ -173,9 +176,9 @@ void loop()
   unsigned long curTime = millis();
   if (curTime > (time + 1000)) 		// publish light reading every 1 second to sensor 1
   {
-    unsigned int lightRead = analogRead(ValueIn);
+    unsigned int lightRead = analogRead(sensorPin);
     if(prevVal != lightRead){
-      Device.Send(String(lightRead), sensorId);
+      Device.Send(String(lightRead), sensorPin);
       prevVal = lightRead;
     }
     time = curTime;
@@ -185,17 +188,19 @@ void loop()
 ```
 This is a very basic code example for the main body of a sketch. It will periodically (every 1000 milliseconds) read an analog value from pin 0 and send it to the IOT platform if the value is different from the previous one.  The main loop waits for 1 second before checking for a new value and only sends it when there is a difference so that we don't flood the system with too many values. 
 
-'Device.Send' is the function responsible for sending the value to the IOT platform. It takes 2 parameters: the value that needs to be sent, as a string and the Id of the asset for which we are sending a value.  This can be a sensor or an actuator. Why send the value as a string? Well, there are 2 reasons, first off, the platform always expects a string, no matter what the actual data type is and this way, the library only needs 1 function for sending all possible value types without having to do any extra conversions internally, thus saving a little memory.
+'Device.Send' is the function responsible for sending the value to the IOT platform. It takes 2 parameters: the value that needs to be sent, as a string and the pin number of the asset for which we are sending a value.  This can be a sensor or an actuator. Why send the value as a string? Well, the primary reason for this is that the platform always expects a string, no matter what the actual data type is.
 
 <!--
 3. [gateway] (Gateway API)
 -->
 
 ### receive data
+<!--
 Available with the API versions:
 
 1. [Minimal] (Minimal API)
 2. [regular] (Regular API)
+-->
 
 ```C
 void loop()
@@ -217,20 +222,20 @@ void callback(char* topic, byte* payload, unsigned int length)
 	msgString = String(message_buff);
 	msgString.toLowerCase();                        //make certain that our comparison later on works ok (it could be that a 'True' or 'False' was sent)
   }
-  char* idOut = NULL;
+  int* idOut = NULL;
   {
      //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
 	int topicLength = strlen(topic);
 	
-	if (topic[topicLength - 9] == actuatorId)     //warning: the topic will always be lowercase. 
+	if (topic[topicLength - 9] == (actuatorPin + 48))     //the topic is a string, so convert pin to assci
 	{
 	  if (msgString == "false") {
-		digitalWrite(ledPin, LOW);        //change the led	
-		idOut = &actuatorId;		                        
+		digitalWrite(actuatorPin, LOW);        //change the led	
+		idOut = &actuatorPin;		                        
 	  }
 	  else if (msgString == "true") {
-		digitalWrite(ledPin, HIGH);
-		idOut = &actuatorId;
+		digitalWrite(actuatorPin, HIGH);
+		idOut = &actuatorPin;
 	  }
 	}
   }
@@ -240,7 +245,7 @@ void callback(char* topic, byte* payload, unsigned int length)
 ```
 Ok, this is already a bit more interesting. A lot is happening here, not the least of which some optimizations to keep memory usage under control.
 
-To start with, we go back to the 'loop' function.  In order to receive values from the IOT platform to our device, we need to call 'Device.Process()'. This will check the mqtt connection, retrieve any values that are waiting and call the callback function that we specified at the beginning of our script while [setting up the connection](#common). So, if you don't want to receive any values from the IOT platform (not using any actuators), then you don't need to include this function.
+To start with, we go back to the 'loop' function.  In order to receive values from the IOT platform to our device, we need to call 'Device.Process()'. This will check the mqtt connection, retrieve any values that are waiting and call the callback function that we specified at the beginning of our script while [setting up the connection](#communication). So, if you don't want to receive any values from the IOT platform (not using any actuators), then you don't need to include this function.
 
 Next is the actual callback function. This might look a bit daunting at first, but most of it is really boiler plate code that will never change. In order to explain things though, lets break it down into smaller parts:
 
@@ -267,29 +272,30 @@ As a final note about this code section: notice the call to 'toLowerCase' near t
 ##### for normal
 
 ```C
-  char* idOut = NULL;
+  int* idOut = NULL;
   {
      //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
 	int topicLength = strlen(topic);
 	
-	if (topic[topicLength - 9] == actuatorId)     //warning: the topic will always be lowercase. 
+	if (topic[topicLength - 9] == (actuatorPin - 48))     //warning: the topic will always be lowercase. 
 	{
 	  if (msgString == "false") {
-		digitalWrite(ledPin, LOW);        //change the led	
-		idOut = &actuatorId;		                        
+		digitalWrite(actuatorPin , LOW);        //change the led	
+		idOut = &actuatorPin ;		                        
 	  }
 	  else if (msgString == "true") {
-		digitalWrite(ledPin, HIGH);
-		idOut = &actuatorId;
+		digitalWrite(actuatorPin , HIGH);
+		idOut = &actuatorPin ;
 	  }
 	}
   } 
 ```
 The next code block will do the actual processing of the value and send it to the actuator. This is the part of the code that you will most likely have to change the most.   
-So what's happening here? Well the idea is simple: you need to check the topic to find out which actuator is receiving a value.  The topic string will always end with the keyword '\command'. Just before that, comes the id of the actuator, so we use 'topic[topicLength - 9]' to check the last character of the actuator id that is being controlled.   
+So what's happening here? Well the idea is simple: you need to check the topic to find out which actuator is receiving a value.  The topic string will always end with the keyword '\command'. Just before that, comes the id of the actuator, so we use 'topic[topicLength - 9]' to check the last character of the actuator id that is being controlled. Because our actuatorPin is an integer, we need to convert this to an ascii value that represents the number, hence we add 48 (shifts it to char equivalint of the digit).  
 Once we have found the corresponding actuator, we need to send the value. Because the incoming value is a string, we need to convert it to the data type that the actuator expects. In the example above, we are working with a boolean, so there's an extra if statement to see if the incoming value is 'true' or 'false' and call 'digitalWrite' with the appropriate value.  
 The 'idOut' field that is used in this code snippet is for [providing feedback](#feedback) to the cloud. See next for more info.
 
+<!--
 ##### for minimal
 
 ```C
@@ -308,6 +314,8 @@ The 'idOut' field that is used in this code snippet is for [providing feedback](
 ```
 Because the minimal version works with full id strings instead of single characters, there is a small difference in the code. The example above illustrates this.  Even though the actuator id is a char*, we still only compare the last character as this is usually unique within a device and it saves a bit of processing power (we don't need to compare a full string).  To make this work, we get the last character of the actuator id and compare that to the last character of actuator in the topic that we received. If you like, you can change this behavior and compare the full strings.  
 We also don't pass along a pointer to the actuator id cause it's already a pointer, so we can simply assign that to idOut which will be used in the next step.
+
+-->
 
 #### feedback
 ```C
