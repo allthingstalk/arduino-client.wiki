@@ -13,8 +13,6 @@ char clientKey[] = "";// Your client key comes here";
 ```
 Fill the empty strings with the values that you found on the 'makers' version of the IOT website. These values can be found in your account details. Alternatively, they are also depicted in the details page of every device.  
 
-[insert picture here]
-
 ## Your device id
 The next thing you need is a device id. The sketch won't automatically create a device in the platform, you'll need to do this manually. Just go to the devices tab on the makers version of the IOT site and press on the button labeled 'Create'. Provide a name and optional description for the device and again press 'Create'.   This will bring you on the details page of the newly created device.   
 The device Id can be found in the upper right corner of the details page underneath the label 'Device Id'. Select this value, copy it and paste it in your sketch between the string quotes in the line depicted below. 
@@ -32,19 +30,19 @@ byte mac[] = {  0x90, 0xA2, 0xDA, 0x0D, 0xE1, 0x3E };
 In the final step of this how-to we will prepare your sensor and actuator. The template sketch uses 1 sensor and 1 actuator. More details on how to change this can be found in the [tutorial](tutorial) and the how-to for [adding new actuators](add-new-actuators).  
 The template sketch uses an actuator connected to digital pin 8 and a sensor connected to analog pin 0. If you want to change this, replace the correct pin numbers in the following lines:
 ```C
-int ValueIn = 0;                                            // Analog 0 is the input pin
-int ledPin = 8;                                             // Pin 8 is the LED output pin 
+int InputPin = 0;                                            // Analog 0 is the input pin, also identifies the sensor in the cloud
+int ledPin = 8;                                             // Pin 8 is the LED output pin, also identifies the actuator in the cloud
 ```
 Be aware that if you change the actuator to an analog pin or the sensor to a digital pin that you will also have to change the way that values are read and sent from/to the pins. This happens in the following lines of code:
 ```C
-unsigned int lightRead = analogRead(ValueIn);	 // read from light sensor (photocell)
+unsigned int lightRead = analogRead(InputPin);	 // read from light sensor (photocell)
 ...
 digitalWrite(ledPin, LOW);                       //change the led	
 ```
 Finally, in this sketch, the sensor and actuator are created automatically.  You probably want to change the name and description for both. Just replace the strings in the following 2 lines:
 ```C
-Device.AddAsset(sensorId, F("Sensor_name"), F("your sensor description"), false, F("int"));   
-Device.AddAsset(actuatorId, F("actuator_name"), F("your actuator description"), true, F("bool"));
+Device.AddAsset(InputPin, F("Sensor_name"), F("your sensor description"), false, F("int"));   
+Device.AddAsset(ledPin, F("actuator_name"), F("your actuator description"), true, F("bool"));
 ```
 If you decided to change the actuator to an analog pin or the sensor to a digital pin, don't forget to update the data type in the 'AddAsset' function calls.   
 If the pin is digital, you should use 'bool'. If it's analog, you can either use 'int' or 'float'. There's also the option of using 'string' in case you used an lcd-display as actuator.
