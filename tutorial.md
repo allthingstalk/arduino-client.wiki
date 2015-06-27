@@ -136,8 +136,8 @@ void setup()
 { 
   if(Device.Connect(mac, httpServer))
   {
-    Device.AddAsset(sensorPin, F("sensorName"), F("your sensor description"), false, F("int"));   
-    Device.AddAsset(actuatorPin, F("actuatorName"), F("your actuator description"), true, F("bool"));
+    Device.AddAsset(sensorPin, "sensorName", "your sensor description", false, "integer");   
+    Device.AddAsset(actuatorPin, "actuatorName", "your actuator description", true, "boolean");
     Device.Subscribe(pubSub);
   }
   else 
@@ -224,10 +224,10 @@ void callback(char* topic, byte* payload, unsigned int length)
   }
   int* idOut = NULL;
   {
+      int pinNr = Device.GetPinNr(topic, strlen(topic));
      //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
-	int topicLength = strlen(topic);
 	
-	if (topic[topicLength - 9] == (actuatorPin + 48))     //the topic is a string, so convert pin to assci
+	if (pinNr == actuatorPin)     
 	{
 	  if (msgString == "false") {
 		digitalWrite(actuatorPin, LOW);        //change the led	
@@ -274,10 +274,9 @@ As a final note about this code section: notice the call to 'toLowerCase' near t
 ```C
   int* idOut = NULL;
   {
-     //put this in a sub block, so any unused memory can be freed as soon as possible, required to save mem while sending data
-	int topicLength = strlen(topic);
+	int pinNr = Device.GetPinNr(topic, strlen(topic));
 	
-	if (topic[topicLength - 9] == (actuatorPin - 48))     //warning: the topic will always be lowercase. 
+	if (pinNr == actuatorPin)     
 	{
 	  if (msgString == "false") {
 		digitalWrite(actuatorPin , LOW);        //change the led	
@@ -291,31 +290,9 @@ As a final note about this code section: notice the call to 'toLowerCase' near t
   } 
 ```
 The next code block will do the actual processing of the value and send it to the actuator. This is the part of the code that you will most likely have to change the most.   
-So what's happening here? Well the idea is simple: you need to check the topic to find out which actuator is receiving a value.  The topic string will always end with the keyword '\command'. Just before that, comes the id of the actuator, so we use 'topic[topicLength - 9]' to check the last character of the actuator id that is being controlled. Because our actuatorPin is an integer, we need to convert this to an ascii value that represents the number, hence we add 48 (shifts it to char equivalint of the digit).  
+So what's happening here? Well the idea is simple: you need to check the topic to find out which actuator is receiving a value.  The library contains a function that will do that for you. It's called 'GetPinNr'.  
 Once we have found the corresponding actuator, we need to send the value. Because the incoming value is a string, we need to convert it to the data type that the actuator expects. In the example above, we are working with a boolean, so there's an extra if statement to see if the incoming value is 'true' or 'false' and call 'digitalWrite' with the appropriate value.  
 The 'idOut' field that is used in this code snippet is for [providing feedback](#feedback) to the cloud. See next for more info.
-
-<!--
-##### for minimal
-
-```C
-    if (topic[topicLength - 9] == actuatorId[strlen(actuatorId) - 1])    
-    {
-      if (msgString == "false") {
-        digitalWrite(ledPin, LOW);					        //change the led	
-        idOut = actuatorId;		                        
-      }
-      else if (msgString == "true") {
-        digitalWrite(ledPin, HIGH);
-        idOut = actuatorId;
-      }
-    }
-  }
-```
-Because the minimal version works with full id strings instead of single characters, there is a small difference in the code. The example above illustrates this.  Even though the actuator id is a char*, we still only compare the last character as this is usually unique within a device and it saves a bit of processing power (we don't need to compare a full string).  To make this work, we get the last character of the actuator id and compare that to the last character of actuator in the topic that we received. If you like, you can change this behavior and compare the full strings.  
-We also don't pass along a pointer to the actuator id cause it's already a pointer, so we can simply assign that to idOut which will be used in the next step.
-
--->
 
 #### feedback
 ```C
