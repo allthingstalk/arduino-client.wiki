@@ -33,7 +33,8 @@ _parameters:_
 2. name: the name that the asset should have. This is a free form string.
 3. description: a possible description of the asset.
 4. isActuator: 'true' if it is possible to send values from the IOT platform to the asset. Use 'false' if it can only measure values and send them to the cloud. Note: actuators can also send values from the device to the IOT platform.
-5. type: The value type that the asset works with. Possible values can be: 'int', 'double', 'bool', 'dateTime' (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), 'timeStamp' (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx)), 'string'
+5. type: The value type that the asset works with. Possible values can be: 'integer', 'double', 'boolean', 'dateTime' (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), 'timeStamp' (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx)), 'string'.  
+Alternatively, you can now also specify the entire [profile](http://docs-dev.smartliving.io/about/profiles/) of the asset. Ex: '{"type": "boolean"}'
 
 `void Subscribe(PubSubClient& mqttclient);`
 
@@ -49,7 +50,7 @@ send a data value to the cloud server for the asset with the specified id as pro
 
 _parameters:_
 
-1. value: the value to send in the form of a string. So a boolean is sent as 'true' or 'false', an integer can be sent as '1' and a fload as '1.1'.
+1. value: the value to send in the form of a string. So a boolean is sent as 'true' or 'false', an integer can be sent as '1' and a fload as '1.1'. You can now also send json values, formatted as a string. This can only be done when the asset has a complex type (a json structure with multiple fields). Ex: "{'x':1,'y':2}"
 2. pin: the pin number of the asset to send the value to. This is the local id that you used while creating/updating the asset through the function 'AddAsset' Ex: '1'.
 
 `void Process();`
