@@ -29,7 +29,7 @@ The callback is also used by the mqtt object. It's a function definition that ha
 ### the IOT part
 
 ```C
-#include <allthingstalk_arduino_standard_lib.h>
+#include <ATT_IOT.h>
 ATTDevice Device("deviceId", "clientId", "clientKey");
 
 void setup()
@@ -54,9 +54,9 @@ void setup()
     while(true);                                                                  
 }
 ```
-We first need to include the IOT library, this is called 'allthingstalk_arduino_standard_lib.h'. The next line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The deviceId, clientId & clientKey parameters (all are char*) can be found on the [IOT website](beta.smartliving.io). ClientId & clientKey are assigned to you when you create your account. The deviceId represents your arduino in the IOT platform and is created when you manually create the device in the IOT website.
+We first need to include the IOT library, this is called 'ATT_IOT.h'. The next line creates the object that provides the connection to the cloud. It should also be placed somewhere at the top of your sketch, outside of any function (it's a global). The deviceId, clientId & clientKey parameters (all are char*) can be found on the [IOT website](beta.smartliving.io). ClientId & clientKey are assigned to you when you create your account. The deviceId represents your arduino in the IOT platform and is created when you manually create the device in the IOT website.
 
-In the 'setup' part of your sketch, you initialize the connection with the IOT platform by calling 'Connect'. This expects the mac address of your ethernet card (byte[]) and the name of the HTTP server that it should use. If calling 'Connect' was successful, you can go ahead and [create your assets dynamically](#creating-assets).  When this is done, the call to 'Device.Subscribe' will start the mqtt communication.  It expects the pubsub object that you previously created.
+In the 'setup' part of your sketch, you initialize the connection with the IOT platform by calling 'Connect'. This expects a reference  of the ethernet client that was previously created for the mqtt client and the name of the HTTP server that it should use. If calling 'Connect' was successful, you can go ahead and [create your assets dynamically](#creating-assets).  When this is done, the call to 'Device.Subscribe' will start the mqtt communication.  It expects the pubsub object that you previously created.
 
 Note that the setup will not succeed if the call to 'Device.Connect' failed. We don't want the script to do anything if we don't have a connection with the IOT platform. You could change this behavior if you like. Just make certain that you don't try to send any data to the IOT platform if there was no successful connection.
 
@@ -139,7 +139,7 @@ Parameters for AddAsset are:
 2. the name of the asset. This is a char[].
 3. a description for the asset.
 4. True: the asset is an actuator (it can both send and receive values to/from the IOT platform). False: the asset is a sensor (it can only send values to the IOT platform).
-5. the type of the value that the asset produces/accepts. This can be: int, float, bool, string, DateTime (in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)), TimeSpan (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx))
+5. the type of the value that the asset produces/accepts. This can be: integer, double, boolean, string, DateTime (in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)), TimeSpan (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx)). This field can now also contain a full [profile definition](http://docs-dev.smartliving.io/about/profiles/).
 
 Be careful: if you manually change the name, description or type information on the website, calling this function will overwrite these manual changes. So it's best to update this information from within your script if you decide to dynamically manage the assets.
 
